@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 
+import { BakeSaleLink } from "@/components/bake-sale-link";
 import { HANDLE, STUDIO } from "@/lib/brand";
 import { RascalBadge } from "@/lib/rascal";
 import { cn } from "@/lib/utils";
@@ -31,6 +32,7 @@ export function SiteChrome({
             <Link href="/kits/lemonade" className="rounded-full px-3 py-2 hover:bg-white/40">
               This Saturday
             </Link>
+            <BakeSaleLink className="rounded-full px-3 py-2 hover:bg-white/40" />
             <Link href="/parents" className="rounded-full px-3 py-2 hover:bg-white/40">
               Parents
             </Link>
@@ -45,6 +47,7 @@ export function SiteChrome({
             <Link href="/kits/lemonade" className="underline">
               This Saturday
             </Link>
+            <BakeSaleLink className="underline" />
             <Link href="/apps" className="underline">
               The app
             </Link>

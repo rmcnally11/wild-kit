@@ -3,6 +3,7 @@ import path from "path";
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { BakeSaleLink } from "@/components/bake-sale-link";
 import { PhoneScreens } from "@/components/phone-screens";
 import { SiteChrome } from "@/components/site-chrome";
 import { StandTable } from "@/components/stand-table";
@@ -35,6 +36,7 @@ export default function BrandPage() {
                 >
                   This Saturday
                 </Link>
+                <BakeSaleLink className="tap inline-flex h-12 items-center justify-center rounded-2xl bg-raspberry px-6 font-extrabold text-ink" />
                 <a
                   href="#notify"
                   className="tap inline-flex h-12 items-center justify-center rounded-2xl bg-cream px-6 font-extrabold text-ink"
