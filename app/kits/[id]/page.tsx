@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import { BakePrint } from "@/components/bake-print";
 import { OpenSign } from "@/components/open-sign";
 import { PrintArrowSigns } from "@/components/print-arrow-signs";
 import { PrintBrief } from "@/components/print-brief";
@@ -243,6 +244,8 @@ export default async function KitPage({ params }: Props) {
             </div>
           </section>
         ) : null}
+
+        <BakePrint kitId={kit.id} />
 
         <div className="no-print mx-auto grid w-full max-w-3xl gap-4 px-4 pb-12">
           <div className="flex flex-col gap-3 sm:flex-row">
