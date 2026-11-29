@@ -72,7 +72,7 @@ export const KITS: Kit[] = [
     hours: "Bake in the morning. Table after lunch.",
     line: "One tray. Prices the kid chose. A sign on the table.",
     saturday:
-      "A cold-weather bake sale. One kind of thing, not a bakery. The kid names it, prices it, and draws the sign. A grown-up has the oven. Print the price cards. Open on the driveway or the porch.",
+      "A cold-weather bake sale. One kind of thing, not a bakery. The kid names it, prices it, and draws the sign. A grown-up has the oven. Print the price cards and the open sign. Open on the driveway or the porch.",
     need: ["What you already bake", "A tray", "Paper for prices", "A table", "A grown-up on the oven"],
     kid: "Name it. Set the price. Make the sign.",
     parent: "The oven. The print. The yes on every recipe.",

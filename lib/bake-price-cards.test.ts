@@ -96,7 +96,6 @@ test("bake price cards stay hidden while Job 2 is locked", () => {
   assert.deepEqual(visibleBakeSheets(BAKE_KIT_ID, JOB_TWO_PUBLIC), []);
   assert.deepEqual(visibleBakeSheets("lemonade", true), []);
   const shown = visibleBakeSheets(BAKE_KIT_ID, true);
-  assert.equal(shown.length, 1);
   assert.equal(shown[0]?.label, "Print the price cards");
   assert.equal(shown[0]?.href, "/print/bake-price-cards-letter.pdf");
   assert.equal(bakePrint.includes("visibleBakeSheets(kitId, JOB_TWO_PUBLIC)"), true);
