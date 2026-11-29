@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { BakeSaleLink } from "@/components/bake-sale-link";
 import { PhoneScreens } from "@/components/phone-screens";
 import { SiteChrome } from "@/components/site-chrome";
 import { TellMe } from "@/components/tell-me";
@@ -53,6 +54,7 @@ export default function AppsPage() {
           >
             This Saturday
           </Link>
+          <BakeSaleLink className="tap inline-flex h-12 w-fit items-center justify-center rounded-2xl bg-raspberry px-6 font-extrabold text-ink" />
           <p className="font-semibold text-muted-foreground">
             {HOME_PRINT} {POSTER_BOARD_OPTIONAL}
           </p>
