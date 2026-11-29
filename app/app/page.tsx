@@ -23,6 +23,7 @@ const FILTERS: { id: "all" | Season; label: string; on: string; ink: string }[] 
   { id: "summer", label: "Summer", on: "#F5C518", ink: "#1C1A19" },
   { id: "spring", label: "Spring", on: "#3BAF6A", ink: "#FFF6E8" },
   { id: "fall", label: "Fall", on: "#E85D75", ink: "#FFF6E8" },
+  { id: "winter", label: "Winter", on: "#E85D75", ink: "#1C1A19" },
   { id: "rain", label: "Rain", on: "#4EB3E8", ink: "#1C1A19" },
   { id: "anytime", label: "Anytime", on: "#FF7A59", ink: "#1C1A19" },
 ];

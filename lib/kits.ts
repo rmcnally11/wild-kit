@@ -1,4 +1,4 @@
-export type Season = "summer" | "spring" | "fall" | "rain" | "anytime";
+export type Season = "summer" | "spring" | "fall" | "winter" | "rain" | "anytime";
 export type KitStatus = "open" | "next";
 
 export type Kit = {
@@ -67,12 +67,12 @@ export const KITS: Kit[] = [
     id: "bake",
     name: "Bake Sale",
     listing: "Bake Sale by Wild Kit",
-    season: "fall",
-    seasonLabel: "Sep–Nov",
+    season: "winter",
+    seasonLabel: "Cold weather",
     hours: "Bake in the morning. Table after lunch.",
     line: "One tray. Prices the kid chose. A sign on the table.",
     saturday:
-      "One kind of thing, not a bakery. The kid names it, prices it, and draws the sign. A grown-up has the oven. Print the price cards. Open on the driveway or the church steps.",
+      "A cold-weather bake sale. One kind of thing, not a bakery. The kid names it, prices it, and draws the sign. A grown-up has the oven. Print the price cards. Open on the driveway or the porch.",
     need: ["What you already bake", "A tray", "Paper for prices", "A table", "A grown-up on the oven"],
     kid: "Name it. Set the price. Make the sign.",
     parent: "The oven. The print. The yes on every recipe.",

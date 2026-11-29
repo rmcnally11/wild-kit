@@ -9,7 +9,7 @@ The kits live in the App Store. This repo’s `apps/` folder is where we build t
 | # | Listing | Season | Status |
 | --- | --- | --- | --- |
 | 1 | Lemonade Stand by Wild Kit | Apr–Aug | First listing. Serious work starts here. |
-| 2 | Bake Sale by Wild Kit | Sep–Nov | Locked until a driveway photo exists. Not public. |
+| 2 | Bake Sale by Wild Kit | Cold weather | Locked until a driveway photo exists. Not public. |
 | 3 | Car Wash by Wild Kit | Spring / warm | Brief only |
 | 4 | Blanket Fort by Wild Kit | Rain day | Brief only |
 | 5 | Birdhouse by Wild Kit | Spring | Brief only |
