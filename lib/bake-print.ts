@@ -12,6 +12,18 @@ const BAKE_SHEETS: BakeSheet[] = [
     heading: "Price cards",
     line: "Six cards. Write the price. Tape me on.",
   },
+  {
+    href: "/print/bake-open-sign-letter.pdf",
+    label: "Print the open sign",
+    heading: "Open sign",
+    line: "The top half prints upside down. It reads when you stand it up.",
+  },
+  {
+    href: "/print/bake-this-way-arrows-letter.pdf",
+    label: "Print the arrow signs",
+    heading: "Arrow signs",
+    line: "Bake sale this way. One points left. One points right. Tape on the dashed line.",
+  },
 ];
 
 /** Letter sheets for the bake brief. Empty until Job 2 is public. */
