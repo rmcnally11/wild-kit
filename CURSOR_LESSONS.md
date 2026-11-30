@@ -118,3 +118,19 @@ A new commit gets a new deployment host. Mint the share link on the host you swe
 `actions/setup-node` with `cache: npm` needs `cache-dependency-path: package-lock.json`. The Expo app keeps a second lockfile at `apps/lemonade/package-lock.json`. The root lockfile is the one the Next build installs. Dependabot npm is the repo root, weekly on Monday, minor and patch in one group, three open pull requests. GitHub Actions updates are monthly. The workflow token is `contents: read`.
 
 `**/*.test.ts` stays out of `tsconfig.json`. `JOB_TWO_PUBLIC` stays false. The build still emits only `/kits/lemonade`.
+
+## 2026-11-30 — Tip jar labels are two 7.5 × 3.5 in bands
+
+A 10 × 3.5 in wrap does not fit Letter once the 0.5 in margins are in. Usable width is 7.5 in, 540 pt. The sheet is two stacked bands, each 540 × 252 pt, one page. The MediaBox is `[ 0 0 612 792 ]`.
+
+`scripts/build-tip-jar-label.py` draws it. ReportLab 5.1.2, `invariant=1`, Liberation Sans, the same fonts as `scripts/bake-print.py`. Sky and ink are read from `lib/hues.ts` (`#4EB3E8`, `#1C1A19`). Sky writes as `.305882 .701961 .909804`. Ink on that sky is about 7.4:1. Cream `#FFF6E8` on sky is about 2.2:1 and is the page field, not the type. The 42pt "TIPS", the 24pt title, and the 11pt "by Wild Kit" line are ink. The dashed cut line is ink (`[3.5 2.5] 0 d`), one border on each label.
+
+The words are in the ASCII85 + Flate content stream. A TTF draw still leaves the letters there. `/Length` is the last key, so the menu-card walker finds them. Two Flate-only streams are font maps. ASCII85-decoding them throws. Skip a stream unless the dictionary says `ASCII85Decode`.
+
+`/Type /Page` is a prefix of `/Type /Pages`. A substring count of that is 2 on a one-page file. Count pages with the MediaBox.
+
+`pdftoppm -png -r 144` writes the preview at 1224 × 1584. Two runs with `invariant=1` write the same PDF bytes and the same PNG bytes. The preview still needs `naturalWidth` before a shot. On the kit page it loaded as 1224 × 1584.
+
+The button sits after "Print the menu card". A fresh `next start` returned `/kits/lemonade` 200, `/kits/bake-sale` 404, and every file in `public/print` 200. With `VERCEL_ENV` unset, `/pack` is 200, same as a preview: `standPackServed` is true unless the env is `production`. `JOB_TWO_PUBLIC` and `STAND_PACK_PUBLIC` stay false. The menu card sha256 still starts `c88a4db2`.
+
+A new commit gets a new deployment host. Mint the share link on the host you sweep.
