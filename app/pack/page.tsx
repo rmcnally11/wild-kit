@@ -10,16 +10,25 @@ import {
   MASTER,
   MONEY,
   STAND_PACK_NAME,
+  standPackServed,
 } from "@/lib/brand";
 import { Rascal } from "@/lib/rascal";
 
-export const dynamic = "force-dynamic";
+export const dynamic = "force-static";
 
-export const metadata: Metadata = {
-  title: STAND_PACK_NAME,
-  description: `${HOME_PRINT} $4 USD. One time.`,
-  robots: { index: false, follow: false },
-};
+export function generateMetadata(): Metadata {
+  if (!standPackServed(process.env.VERCEL_ENV)) {
+    return {
+      title: "Wrong corner.",
+      robots: { index: false, follow: false },
+    };
+  }
+  return {
+    title: STAND_PACK_NAME,
+    description: `${HOME_PRINT} $4 USD. One time.`,
+    robots: { index: false, follow: false },
+  };
+}
 
 const SHEETS = [
   "Arrow signs",

@@ -1,25 +1,28 @@
 import type { Metadata } from "next";
 
-import { assertPackPage, testSessionId } from "@/app/pack/guard";
+import { DownloadLink } from "@/app/pack/download-link";
+import { assertPackPage } from "@/app/pack/guard";
 import { SiteChrome } from "@/components/site-chrome";
-import { HOME_PRINT, STAND_PACK_NAME } from "@/lib/brand";
+import { HOME_PRINT, STAND_PACK_NAME, standPackServed } from "@/lib/brand";
 
-export const dynamic = "force-dynamic";
+export const dynamic = "force-static";
 
-export const metadata: Metadata = {
-  title: "Download the pack",
-  description: `${STAND_PACK_NAME}. ${HOME_PRINT}`,
-  robots: { index: false, follow: false },
-};
+export function generateMetadata(): Metadata {
+  if (!standPackServed(process.env.VERCEL_ENV)) {
+    return {
+      title: "Wrong corner.",
+      robots: { index: false, follow: false },
+    };
+  }
+  return {
+    title: "Download the pack",
+    description: `${STAND_PACK_NAME}. ${HOME_PRINT}`,
+    robots: { index: false, follow: false },
+  };
+}
 
-export default async function PackThanksPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ session_id?: string }>;
-}) {
+export default function PackThanksPage() {
   assertPackPage();
-  const { session_id: sessionId } = await searchParams;
-  const paid = testSessionId(sessionId ?? null);
 
   return (
     <SiteChrome>
@@ -33,16 +36,7 @@ export default async function PackThanksPage({
             <p className="mt-4 text-lg font-semibold">
               {HOME_PRINT} The download checks that the $4 payment went through.
             </p>
-            {paid ? (
-              <a
-                href={`/api/pack/download?session_id=${encodeURIComponent(paid)}`}
-                className="tap mt-8 inline-flex h-12 items-center justify-center rounded-2xl bg-ink px-6 font-extrabold text-cream"
-              >
-                Download the PDF
-              </a>
-            ) : (
-              <p className="mt-6 font-semibold">That link is missing a test payment.</p>
-            )}
+            <DownloadLink />
           </div>
         </section>
       </main>

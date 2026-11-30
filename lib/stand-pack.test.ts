@@ -145,10 +145,11 @@ test("the pack pages stay hidden, unindexed, and in a grown-up voice", () => {
     "app/pack/layout.tsx",
     "app/pack/page.tsx",
     "app/pack/thanks/page.tsx",
+    "app/pack/download-link.tsx",
     "app/pack/guard.ts",
+    "app/pack/checkout-button.tsx",
   ]) {
     const source = readFileSync(file, "utf8");
-    assert.equal(source.includes("assertPackPage") || file.endsWith("guard.ts"), true, file);
     for (const banned of BANNED) {
       assert.equal(banned.test(source), false, `${file} ${banned}`);
     }
@@ -161,7 +162,7 @@ test("the pack pages stay hidden, unindexed, and in a grown-up voice", () => {
   for (const source of [layout, page, thanks]) {
     assert.equal(source.includes("index: false"), true);
     assert.equal(source.includes("follow: false"), true);
-    assert.equal(source.includes('dynamic = "force-dynamic"'), true);
+    assert.equal(source.includes('dynamic = "force-static"'), true);
     assert.equal(source.includes("assertPackPage()"), true);
   }
   assert.equal(guard.includes("notFound()"), true);
