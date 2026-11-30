@@ -84,6 +84,14 @@ After you opened: one driveway photo. Grown-up. The stand, the table, the sign. 
 
 Copy `.env.example` to `.env.local` for Resend. Do not send Wild Kit mail from another company’s domain.
 
+## Saturday Stand Pack
+
+Hidden. `STAND_PACK_PUBLIC` stays false. It is not in the nav, the home page, `/apps`, `/pay`, or the sitemap. Production returns 404 while the flag is false. Preview and a local dev server can open `/pack`.
+
+$4 USD, one time. Test checkout only. Set `STRIPE_SECRET_KEY` to a key that starts with `sk_test_`. A live key is refused. Leave it unset and the button says the test checkout is not configured. Do not commit a key.
+
+The PDF is `private/stand-pack-letter.pdf`. It is not under `public/`, so it has no public URL. Rebuild it with `npm run build:stand-pack`. The lemonade open / back soon tent is drawn into the pack because that sign has no PDF of its own. Bake Sale sheets stay out.
+
 ## The app
 
 Lemonade Stand lives in `apps/lemonade`. That is the product. This folder is getwildkit.com.
