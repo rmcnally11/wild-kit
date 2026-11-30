@@ -1,7 +1,10 @@
 import assert from "node:assert/strict";
-import { readdirSync, readFileSync, statSync } from "node:fs";
+import { spawnSync } from "node:child_process";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import test from "node:test";
+
+import { PDFDocument } from "pdf-lib";
 
 import {
   JOB_TWO_PUBLIC,
@@ -88,4 +91,40 @@ test("no public page links to the pack", () => {
     }
   }
   assert.deepEqual(hits, []);
+});
+
+const LETTER_SHEETS = [
+  "arrow-signs-letter.pdf",
+  "stand-map-letter.pdf",
+  "cup-tally-letter.pdf",
+  "prices-menu-card-letter.pdf",
+  "cooler-labels-letter.pdf",
+  "come-again-stubs-letter.pdf",
+];
+
+test("the stand pack pdf is a private letter bundle", async () => {
+  assert.equal(existsSync("private/stand-pack-letter.pdf"), true);
+  assert.equal(existsSync("public/stand-pack-letter.pdf"), false);
+  assert.equal(existsSync("public/print/stand-pack-letter.pdf"), false);
+  const script = readFileSync("scripts/build-stand-pack.mjs", "utf8");
+  assert.equal(script.includes("bake-"), false);
+  assert.equal(script.includes("Saturday Stand Pack"), true);
+  assert.equal(script.includes("private/stand-pack-letter.pdf"), true);
+  for (const file of LETTER_SHEETS) {
+    assert.equal(script.includes(file), true, file);
+    assert.equal(script.includes(`public/print/${file}`), true, file);
+  }
+  const before = readFileSync("private/stand-pack-letter.pdf");
+  const run = spawnSync(process.execPath, ["scripts/build-stand-pack.mjs"], { encoding: "utf8" });
+  assert.equal(run.status, 0, run.stderr);
+  const after = readFileSync("private/stand-pack-letter.pdf");
+  assert.deepEqual(Buffer.compare(before, after), 0);
+  const doc = await PDFDocument.load(after);
+  // Cover, six lemonade sheets (arrow signs is two pages), open / back soon.
+  assert.equal(doc.getPageCount(), 9);
+  for (const page of doc.getPages()) {
+    const size = page.getSize();
+    assert.equal(Math.round(size.width), 612);
+    assert.equal(Math.round(size.height), 792);
+  }
 });
