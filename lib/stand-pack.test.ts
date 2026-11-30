@@ -128,3 +128,73 @@ test("the stand pack pdf is a private letter bundle", async () => {
     assert.equal(Math.round(size.height), 792);
   }
 });
+
+const BANNED = [
+  /\busers\b/i,
+  /\bplatform\b/i,
+  /\bempower\b/i,
+  /\bexperience\b/i,
+  /\bstem\b/i,
+  /\bcurriculum\b/i,
+  /for kids/i,
+  /for children/i,
+];
+
+test("the pack pages stay hidden, unindexed, and in a grown-up voice", () => {
+  for (const file of [
+    "app/pack/layout.tsx",
+    "app/pack/page.tsx",
+    "app/pack/thanks/page.tsx",
+    "app/pack/guard.ts",
+  ]) {
+    const source = readFileSync(file, "utf8");
+    assert.equal(source.includes("assertPackPage") || file.endsWith("guard.ts"), true, file);
+    for (const banned of BANNED) {
+      assert.equal(banned.test(source), false, `${file} ${banned}`);
+    }
+  }
+  const layout = readFileSync("app/pack/layout.tsx", "utf8");
+  const page = readFileSync("app/pack/page.tsx", "utf8");
+  const thanks = readFileSync("app/pack/thanks/page.tsx", "utf8");
+  const guard = readFileSync("app/pack/guard.ts", "utf8");
+  const button = readFileSync("app/pack/checkout-button.tsx", "utf8");
+  for (const source of [layout, page, thanks]) {
+    assert.equal(source.includes("index: false"), true);
+    assert.equal(source.includes("follow: false"), true);
+    assert.equal(source.includes('dynamic = "force-dynamic"'), true);
+    assert.equal(source.includes("assertPackPage()"), true);
+  }
+  assert.equal(guard.includes("notFound()"), true);
+  assert.equal(guard.includes('status: 503'), true);
+  assert.equal(guard.includes('startsWith("sk_test_")'), true);
+  assert.equal(button.includes("Test checkout not configured"), true);
+  assert.equal(button.includes("disabled"), true);
+  assert.equal(page.includes("$4 USD"), true);
+  assert.equal(page.includes("HOME_PRINT"), true);
+  assert.equal(page.includes("Open / back soon"), true);
+  for (const banned of BANNED) {
+    assert.equal(banned.test(button), false, String(banned));
+  }
+});
+
+test("checkout and download refuse before they touch Stripe", () => {
+  const checkout = readFileSync("app/api/pack/checkout/route.ts", "utf8");
+  const download = readFileSync("app/api/pack/download/route.ts", "utf8");
+  for (const source of [checkout, download]) {
+    assert.equal(source.includes("refusePackApi()"), true);
+    assert.equal(source.includes("new Stripe"), true);
+    assert.ok(source.indexOf("refusePackApi()") < source.indexOf("new Stripe"));
+    assert.ok(source.indexOf("stripeTestSecret()") < source.indexOf("new Stripe"));
+  }
+  assert.equal(checkout.includes('mode: "payment"'), true);
+  assert.equal(checkout.includes('currency: "usd"'), true);
+  assert.equal(checkout.includes("STAND_PACK_CENTS"), true);
+  assert.equal(checkout.includes("STAND_PACK_NAME"), true);
+  assert.equal(checkout.includes("/pack/thanks?session_id={CHECKOUT_SESSION_ID}"), true);
+  assert.equal(checkout.includes("cancel_url: `${origin}/pack`"), true);
+  assert.equal(download.includes('payment_status === "paid"'), true);
+  assert.equal(download.includes("status: 403"), true);
+  assert.equal(download.includes("private"), true);
+  assert.equal(download.includes("stand-pack-letter.pdf"), true);
+  assert.equal(download.includes("STAND_PACK_CENTS"), true);
+});
