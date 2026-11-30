@@ -13,6 +13,7 @@ import { PrintCupTally } from "@/components/print-cup-tally";
 import { PrintOpenSign } from "@/components/print-open-sign";
 import { PrintPricesMenuCard } from "@/components/print-prices-menu-card";
 import { PrintStandMap } from "@/components/print-stand-map";
+import { PrintTipJarLabel } from "@/components/print-tip-jar-label";
 import { SiteChrome } from "@/components/site-chrome";
 import { TellMe } from "@/components/tell-me";
 import { HOME_PRINT, JOB_TWO_PUBLIC, STAND_CASH } from "@/lib/brand";
@@ -239,6 +240,24 @@ export default async function KitPage({ params }: Props) {
                 </div>
                 <div className="mt-4">
                   <PrintPricesMenuCard />
+                </div>
+              </div>
+              <div className="mt-8">
+                <p className="text-sm font-extrabold uppercase">Tip jar label</p>
+                <p className="mt-1 font-semibold">
+                  One letter sheet, two labels. Tape one around a clean jar.
+                </p>
+                <div className="mt-3 sm:max-w-sm">
+                  <Image
+                    src="/print/tip-jar-label-letter.png"
+                    alt="Tip jar labels. Tips. Thank you. Every coin goes in the jar. Rascal says say thanks out loud. Cut on the dashed line."
+                    width={1224}
+                    height={1584}
+                    className="h-auto w-full rounded-2xl ring-1 ring-ink/10"
+                  />
+                </div>
+                <div className="mt-4">
+                  <PrintTipJarLabel />
                 </div>
               </div>
             </div>
