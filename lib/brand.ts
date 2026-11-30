@@ -43,6 +43,39 @@ export const JOB_TWO = "Bake Sale by Wild Kit";
 export const JOB_TWO_PUBLIC = false;
 export const JOB_TWO_LOCKED = "Bake Sale stays in the drawer until a driveway photo exists.";
 
+/** Hidden test checkout. Stays off the public site until this is turned on. */
+export const STAND_PACK_PUBLIC = false;
+export const STAND_PACK_NAME = "Saturday Stand Pack";
+/** One-time price in cents. $4 USD. */
+export const STAND_PACK_CENTS = 400;
+
+/**
+ * Preview and local dev may render the pack. Production stays dark until the flag is on.
+ */
+export function standPackServed(
+  vercelEnv: string | undefined,
+  flag: boolean = STAND_PACK_PUBLIC,
+) {
+  if (flag) return true;
+  return vercelEnv !== "production";
+}
+
+/** Live keys and a missing key are refused. Only a test secret may call Stripe. */
+export function standPackTestKey(key: string | undefined) {
+  return typeof key === "string" && key.startsWith("sk_test_");
+}
+
+/** Why checkout and download must refuse. Null means a test key may be used. */
+export function standPackApiBlock(
+  vercelEnv: string | undefined,
+  key: string | undefined,
+  flag: boolean = STAND_PACK_PUBLIC,
+): "hidden" | "test-key" | null {
+  if (!standPackServed(vercelEnv, flag)) return "hidden";
+  if (!standPackTestKey(key)) return "test-key";
+  return null;
+}
+
 export const TELL_ME = "Tell me when it's on the store.";
 export const TELL_ME_LINE = "Grown-up email only. We'll send the listing. That's it.";
 
