@@ -4,6 +4,8 @@ import type { ReactNode } from "react";
 
 import { DEVELOPER, FACE_LINE, MASTER, MISSING_PIECE } from "@/lib/brand";
 import { HUES } from "@/lib/hues";
+import { SHARE_IMAGE_ALT } from "@/lib/page-share";
+import { SHARE_HEIGHT, SHARE_IMAGE_PATH, SHARE_WIDTH } from "@/lib/seo";
 import { StandProvider } from "@/lib/stand-store";
 
 import "./globals.css";
@@ -45,6 +47,18 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     siteName: "Wild Kit",
+    images: [
+      {
+        url: SHARE_IMAGE_PATH,
+        width: SHARE_WIDTH,
+        height: SHARE_HEIGHT,
+        alt: SHARE_IMAGE_ALT,
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    images: [SHARE_IMAGE_PATH],
   },
   robots: {
     index: true,

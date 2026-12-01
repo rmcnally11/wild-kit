@@ -141,3 +141,26 @@ test("public pages use the share helper and the kit title is the name", () => {
   assert.equal(share.includes('href="/kits/bake-sale"'), false);
   assert.equal(share.includes('href="/pack"'), false);
 });
+
+test("the share card is a 1200 by 630 png on the layout", () => {
+  const png = readFileSync("public/og.png");
+  assert.equal(png.subarray(0, 8).toString("hex"), "89504e470d0a1a0a");
+  assert.equal(png.readUInt32BE(16), 1200);
+  assert.equal(png.readUInt32BE(20), 630);
+  const layout = readFileSync("app/layout.tsx", "utf8");
+  assert.equal(layout.includes('card: "summary_large_image"'), true);
+  assert.equal(layout.includes("SHARE_IMAGE_PATH"), true);
+  assert.equal(layout.includes("SHARE_WIDTH"), true);
+  assert.equal(layout.includes("SHARE_HEIGHT"), true);
+  assert.equal(layout.includes("SHARE_IMAGE_ALT"), true);
+});
+
+test("share copy skips the banned words", () => {
+  const banned = ["users", "platform", "empower", "experience", "stem", "curriculum", "for kids"];
+  for (const file of ["lib/seo.ts", "lib/page-share.ts", "app/layout.tsx"]) {
+    const source = readFileSync(file, "utf8").toLowerCase();
+    for (const word of banned) {
+      assert.equal(source.includes(word), false, `${file} ${word}`);
+    }
+  }
+});
