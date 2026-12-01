@@ -16,11 +16,13 @@ import {
   POSTER_BOARD_OPTIONAL,
   SUBTITLE,
 } from "@/lib/brand";
+import { publicPageMetadata } from "@/lib/page-share";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = publicPageMetadata({
+  path: "/apps",
   title: "The app",
   description: `${FIRST_APP}. ${SUBTITLE} ${MASTER}`,
-};
+});
 
 export default function AppsPage() {
   return (

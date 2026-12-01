@@ -20,6 +20,7 @@ import { HOME_PRINT, JOB_TWO_PUBLIC, STAND_CASH } from "@/lib/brand";
 import { hueOf } from "@/lib/hues";
 import { kitIdForPublicSlug, publicKitSlugs } from "@/lib/kit-routes";
 import { kitById } from "@/lib/kits";
+import { publicPageMetadata } from "@/lib/page-share";
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -40,10 +41,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
   const kit = kitFromSlug(id);
   if (!kit) return { title: "That Saturday" };
-  return {
-    title: kit.listing,
+  return publicPageMetadata({
+    path: `/kits/${id}`,
+    title: kit.name,
     description: kit.line,
-  };
+  });
 }
 
 export default async function KitPage({ params }: Props) {

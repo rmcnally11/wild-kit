@@ -134,3 +134,15 @@ The words are in the ASCII85 + Flate content stream. A TTF draw still leaves the
 The button sits after "Print the menu card". A fresh `next start` returned `/kits/lemonade` 200, `/kits/bake-sale` 404, and every file in `public/print` 200. With `VERCEL_ENV` unset, `/pack` is 200, same as a preview: `standPackServed` is true unless the env is `production`. `JOB_TWO_PUBLIC` and `STAND_PACK_PUBLIC` stay false. The menu card sha256 still starts `c88a4db2`.
 
 A new commit gets a new deployment host. Mint the share link on the host you sweep.
+
+## 2026-12-01 — The title template does not finish Open Graph
+
+`title.template` in `app/layout.tsx` is `%s · Wild Kit`. Next applies that suffix to a child page's document `<title>`. Open Graph and Twitter keep their own templates. Those stay empty unless the layout sets `openGraph.title` or `twitter.title` to an object with `template`. A social title set to the same string as `title` does not gain the suffix. A social title that is already the finished line does not gain a second one.
+
+`kit.listing` is `Lemonade Stand by Wild Kit`. Using it as `title` rendered `Lemonade Stand by Wild Kit · Wild Kit`. The document title is `kit.name` (`Lemonade Stand`). The social titles are the finished line `Lemonade Stand · Wild Kit`. The eyebrow on the page still prints the listing.
+
+The home title already says Wild Kit. A string title there becomes `Wild Kit — Wild kids. Hands-on parents. · Wild Kit`. `/` uses `title.absolute`.
+
+A child `openGraph` object replaces the layout's `openGraph`, images included. The public pages set the image again. The card is `public/og.png`, 1200×630, a static file. It is not an `opengraph-image` route, so the build does not fetch a font.
+
+`JOB_TWO_PUBLIC` and `STAND_PACK_PUBLIC` stay false. A fresh `next start` after `npm run build` returned `/kits/lemonade` 200 with one `Wild Kit` in the title, `/kits/bake-sale` 404, and `/kits/fort` 404. The sitemap is still the six public paths. `/pack` has no canonical. With `VERCEL_ENV` unset, `/pack` is still 200.

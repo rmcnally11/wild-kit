@@ -16,11 +16,13 @@ import {
   PARENT_OWNED,
   PROMO,
 } from "@/lib/brand";
+import { publicPageMetadata } from "@/lib/page-share";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = publicPageMetadata({
+  path: "/about",
   title: "About",
   description: MASTER,
-};
+});
 
 export default function AboutPage() {
   return (

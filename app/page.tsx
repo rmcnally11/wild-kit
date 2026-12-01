@@ -9,11 +9,14 @@ import { SiteChrome } from "@/components/site-chrome";
 import { StandTable } from "@/components/stand-table";
 import { TellMe } from "@/components/tell-me";
 import { FACE_LINE, IF_HE_ASKS, MASTER, ONE_JOB, STEPS, TELL_ME } from "@/lib/brand";
+import { publicPageMetadata } from "@/lib/page-share";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = publicPageMetadata({
+  path: "/",
   title: `Wild Kit — ${FACE_LINE}`,
   description: MASTER,
-};
+  absolute: true,
+});
 
 export default function BrandPage() {
   const photo = existsSync(path.join(process.cwd(), "public", "saturday.jpg"));
