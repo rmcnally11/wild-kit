@@ -15,11 +15,13 @@ import {
   OPEN_WITH_SATURDAY,
   PARENT_OWNED,
 } from "@/lib/brand";
+import { publicPageMetadata } from "@/lib/page-share";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = publicPageMetadata({
+  path: "/parents",
   title: "For Parents",
   description: `${OPEN_WITH_SATURDAY} ${IF_HE_ASKS}`,
-};
+});
 
 export default function ParentsPage() {
   return (

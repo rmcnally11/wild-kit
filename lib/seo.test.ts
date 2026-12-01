@@ -113,3 +113,31 @@ test("the layout title template matches the social suffix", () => {
   assert.equal(SHARE_IMAGE_PATH, "/og.png");
   assert.equal(shareImageAlt(DEVELOPER, MASTER).includes("for kids"), false);
 });
+
+test("public pages use the share helper and the kit title is the name", () => {
+  const pages: Record<string, string> = {
+    "/": "app/page.tsx",
+    "/about": "app/about/page.tsx",
+    "/parents": "app/parents/page.tsx",
+    "/privacy": "app/privacy/page.tsx",
+    "/apps": "app/apps/page.tsx",
+  };
+  for (const [path, file] of Object.entries(pages)) {
+    const source = readFileSync(file, "utf8");
+    assert.equal(source.includes("publicPageMetadata("), true, file);
+    assert.equal(source.includes(`path: "${path}"`), true, file);
+    assert.equal(source.includes('href="/kits/bake-sale"'), false, file);
+    assert.equal(source.includes('href="/pack"'), false, file);
+  }
+  const home = readFileSync("app/page.tsx", "utf8");
+  assert.equal(home.includes("absolute: true"), true);
+  const kit = readFileSync("app/kits/[id]/page.tsx", "utf8");
+  assert.equal(kit.includes("title: kit.name"), true);
+  assert.equal(kit.includes("title: kit.listing"), false);
+  assert.equal(kit.includes("publicPageMetadata("), true);
+  assert.equal(kit.includes("path: `/kits/${id}`"), true);
+  const share = readFileSync("lib/page-share.ts", "utf8");
+  assert.equal(share.includes("sitemapPages(JOB_TWO_PUBLIC)"), true);
+  assert.equal(share.includes('href="/kits/bake-sale"'), false);
+  assert.equal(share.includes('href="/pack"'), false);
+});

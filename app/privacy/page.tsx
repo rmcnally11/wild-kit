@@ -3,11 +3,13 @@ import Link from "next/link";
 
 import { SiteChrome } from "@/components/site-chrome";
 import { FIRST_NAME_ONLY, LEGAL, LEGAL_LINE, LEGAL_RULES, PARENT_OWNED } from "@/lib/brand";
+import { publicPageMetadata } from "@/lib/page-share";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = publicPageMetadata({
+  path: "/privacy",
   title: "Privacy",
   description: `${PARENT_OWNED}. ${FIRST_NAME_ONLY}`,
-};
+});
 
 export default function PrivacyPage() {
   return (
