@@ -11,6 +11,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 # Wild Kit — agent lock
 
 Read `.cursor/rules/wild-kit.mdc` and `lib/brand.ts` before you write a string a parent will see.
+Read `DESIGN.md` before touching the UI.
 
 Face: Wild kids. Hands-on parents.
 Master: Kids invent it. Parents make it real. Saturday happens.

@@ -221,13 +221,15 @@ Supporting pairs from the same `:root` block:
 - **Muted (`#f3e6c9`)** is a wash. **Muted foreground (`#5b564f`)** is quiet type. The same gray is `#5B564F` in @apps/lemonade/src/brand.ts.
 - **Border and input (`#ead7a2`).** `#EAD7A2` in the native `COLORS.border`.
 - **White (`#ffffff`).** Named `white` in the print rules in @app/globals.css, and `#ffffff` in @lib/download.ts. The nav hover is `white` at 40% opacity in @components/site-chrome.tsx.
-- **App card (`#FFFAF0`).** `COLORS.card` in @apps/lemonade/src/brand.ts, and the poster fill in @components/crooked-poster.tsx. The website `--card` stays cream. Do not swap them.
+- **App card (`#FFFAF0`).** `COLORS.card` in @apps/lemonade/src/brand.ts, and the poster fill in @components/crooked-poster.tsx. The website `--card` stays cream (`#fff6e8`). @brand/BRAND_NOTES.md lists Card as this panel hex. Do not swap them.
 
 Text on coral is ink. White on `#FF7A59` is 2.57:1. Ink `#1C1A19` on that coral is 6.75:1. @scripts/build-sold-out-sign.py draws the sold-out headline and the line under it in ink for this reason. Cream on that coral is 2.40:1 and is a field, not type.
 
 The same rule covers the other fields. Cream on leaf is 2.60:1, on raspberry 3.13:1, on sky 2.19:1, on lemonade 1.52:1. Ink on those fields is 6.21:1, 5.16:1, 7.38:1, and 10.64:1. `--accent-foreground` is cream. Do not use it, or white, for type on leaf, raspberry, sky, lemonade, or coral. Shipped fields already use ink: `HUES.*.ink` in @lib/hues.ts, `STEPS` and `NEXT_BEATS` in @lib/brand.ts, and `text-ink` on the kit role cards in @app/kits/[id]/page.tsx.
 
 Small leaf type on cream is the same 2.60:1 pair. `text-accent` on the stand screens (@components/stand-shell.tsx, @components/family-chrome.tsx, @app/setup/page.tsx) is that pair. New type on cream is ink or `{colors.muted-foreground}` (6.78:1 on cream). Ink on cream is 16.18:1.
+
+@brand/BRAND_NOTES.md still lists Raspberry and Leaf as sitting on cream. The fields above use ink. The native job header is a third case: "Wild Kit" there is raspberry type on cream, 12px, in @apps/lemonade/src/components/job-chrome.tsx. The website eyebrows in the files above are leaf (`text-accent`).
 
 Focus is a 2px ink outline, offset 3px, in @app/globals.css.
 
@@ -239,6 +241,8 @@ Fredoka is the display face. Nunito is the body face. Both are loaded in @app/la
 
 - Fredoka weights in that file: 500, 600, 700. The CSS variables are `--font-fredoka`, and `@theme` maps `--font-display` and `--font-heading` to it. `h1`, `h2`, `h3`, and `.font-display` use it (@app/globals.css). A kit `h3` that adds `font-sans` switches that heading back to Nunito.
 - Nunito weights in that file: 500, 600, 800. `--font-nunito` is `--font-sans` on `html`. 600 is the long sentence. 800 is the button, the nav, and the small label.
+
+The native job loads a narrower Fredoka set. @apps/lemonade/src/app/_layout.tsx loads Fredoka 600 and 700, and Nunito 500, 600, and 800. Titles there set `Fredoka_700Bold`.
 
 The sizes below are the classes on the page. Kit and home titles grow with `clamp`. The token is the floor of that clamp. The ceiling is written here, not as a second invented size.
 
@@ -257,7 +261,7 @@ The open sign in @app/globals.css is Fredoka, weight 700, size `9.8cqw`, line he
 
 Letter sheets drawn by @scripts/build-sold-out-sign.py, @scripts/build-tip-jar-label.py, and @scripts/bake-print.py use Liberation Sans (regular and bold) from the machine font directory. `{typography.print}` names that face. It is not a `next/font` on the website. The sold-out script sets Liberation before any drawing so the page does not keep a Helvetica entry.
 
-`--font-mono` is set in `@theme` to `ui-monospace, SFMono-Regular, Menlo, monospace`. No screen uses it. It is not a brand face.
+`--font-mono` is set in `@theme` to `ui-monospace, SFMono-Regular, Menlo, monospace`. No screen uses it. It is not a brand face. @brand/BRAND_NOTES.md still names Geist Mono for code. Geist is not loaded.
 
 ## Layout
 
