@@ -4,7 +4,16 @@ import test from "node:test";
 
 import { DEVELOPER, JOB_TWO_PUBLIC, MASTER } from "./brand.ts";
 import { sitemapPages } from "./discovery.ts";
-import { LEMONADE_SEARCH_DESCRIPTION, LEMONADE_SEARCH_TITLE } from "./lemonade-share.ts";
+import {
+  jsonLdScript,
+  LEMONADE_ORIGIN,
+  LEMONADE_PAGE_PATH,
+  LEMONADE_PRINTABLES,
+  LEMONADE_SEARCH_DESCRIPTION,
+  LEMONADE_SEARCH_TITLE,
+  lemonadeCreativeWork,
+  lemonadeJsonLd,
+} from "./lemonade-share.ts";
 import { SHARE_IMAGE_PATH, shareImageAlt, shareMetadata } from "./seo.ts";
 
 const PRINTS = [
@@ -94,9 +103,46 @@ test("the kit page uses the search snippet only for lemonade", () => {
   assert.equal(h1.includes("LEMONADE_SEARCH_TITLE"), false);
 });
 
+test("lemonade JSON-LD lists the printables and invents nothing else", () => {
+  const layout = readFileSync("app/layout.tsx", "utf8");
+  assert.equal(layout.includes(`new URL("${LEMONADE_ORIGIN}")`), true);
+  assert.equal(LEMONADE_PAGE_PATH, "/kits/lemonade");
+
+  const work = lemonadeCreativeWork();
+  assert.equal(work["@type"], "CreativeWork");
+  assert.equal(work.name, LEMONADE_SEARCH_TITLE);
+  assert.equal(work.url, `${LEMONADE_ORIGIN}${LEMONADE_PAGE_PATH}`);
+  assert.equal(work.description, LEMONADE_SEARCH_DESCRIPTION);
+  assert.equal(work.hasPart.length, LEMONADE_PRINTABLES.length);
+  assert.equal(work.hasPart.length, 9);
+  assert.equal("contentUrl" in work.hasPart[0], false);
+  assert.equal(work.hasPart[0]?.name, "Open sign");
+
+  for (const [index, part] of LEMONADE_PRINTABLES.entries()) {
+    const node = work.hasPart[index];
+    assert.equal(node?.name, part.name);
+    if (!("path" in part)) continue;
+    assert.equal(node?.encodingFormat, "application/pdf");
+    assert.equal(node?.contentUrl, `${LEMONADE_ORIGIN}${part.path}`);
+  }
+
+  const script = lemonadeJsonLd();
+  assert.equal(script.includes("<"), false);
+  assert.equal(jsonLdScript({ name: "</script>" }).includes("\\u003c"), true);
+  for (const invented of ['"aggregateRating"', '"review"', '"offers"', '"price"', '"priceCurrency"']) {
+    assert.equal(script.includes(invented), false, invented);
+  }
+
+  const source = readFileSync("app/kits/[id]/page.tsx", "utf8");
+  assert.equal(source.includes('type="application/ld+json"'), true);
+  assert.equal(source.includes("lemonadeJsonLd()"), true);
+  const h1 = source.slice(source.indexOf("<h1"), source.indexOf("</h1>"));
+  assert.equal(h1.includes("lemonadeJsonLd"), false);
+});
+
 test("search copy skips the banned words", () => {
   const banned = ["users", "platform", "empower", "experience", "stem", "curriculum", "for kids"];
-  const copy = `${LEMONADE_SEARCH_TITLE}\n${LEMONADE_SEARCH_DESCRIPTION}`.toLowerCase();
+  const copy = `${LEMONADE_SEARCH_TITLE}\n${LEMONADE_SEARCH_DESCRIPTION}\n${lemonadeJsonLd()}`.toLowerCase();
   for (const word of banned) {
     assert.equal(copy.includes(word), false, word);
   }
