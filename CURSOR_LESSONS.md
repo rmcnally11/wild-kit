@@ -164,3 +164,15 @@ The words are in the ASCII85 + Flate content stream. A TTF draw still leaves the
 The button sits after "Print the tip jar label". `JOB_TWO_PUBLIC` and `STAND_PACK_PUBLIC` stay false. The menu card sha256 still starts `c88a4db2`. The tip jar label sha256 still starts `bf2fa61a`.
 
 A new commit gets a new deployment host. Mint the share link on the host you sweep.
+
+## 2026-12-05 — Site type on a field is ink, and the radius scale is overridden
+
+`DESIGN.md` takes colors from `:root` in `app/globals.css`. The uppercase twins live in `lib/hues.ts` and `apps/lemonade/src/brand.ts`. `@theme` in the CSS file rewrites the radius scale. `--radius-2xl` is `2.2rem`, so `rounded-2xl` on the print buttons is not the Tailwind default of `1rem`. `--radius-lg` and `--radius` are both `1.4rem`.
+
+`--accent-foreground` is cream `#fff6e8`. Cream on leaf `#3baf6a` is 2.60:1. White on coral `#ff7a59` is 2.57:1. Ink `#1c1a19` on that coral is 6.75:1. `HUES.*.ink`, `STEPS`, `NEXT_BEATS`, and the kit role cards use ink. `text-accent` on the stand screens is leaf type on cream, the same 2.60:1 pair. New type on cream is ink or `--muted-foreground`.
+
+`--font-mono` is declared and no screen uses it. The website `--card` is cream. `COLORS.card` in `apps/lemonade/src/brand.ts` is `#FFFAF0`, and the crooked poster uses that fill. Do not swap them.
+
+The sold-out script's quiet gray is `Color(0x5A / 255, 0x52 / 255, 0x4C / 255)` in `scripts/build-sold-out-sign.py`. It is not written as a hex, and it is not `--muted-foreground` `#5b564f`. A hex in `DESIGN.md` has to grep in source. That gray does not.
+
+`JOB_TWO_PUBLIC` and `STAND_PACK_PUBLIC` stay false.
