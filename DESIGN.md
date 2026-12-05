@@ -184,7 +184,7 @@ components:
 
 ## Overview
 
-Wild Kit Co. is a Texas family studio. The public site is one Saturday job: Lemonade Stand by Wild Kit. A parent prints a Letter 8.5 × 11 sheet on the printer at home. A kid invents the name and the prices, tapes the paper to the table, and opens a real stand on the driveway. Letter at home is the default path. Poster board is extra, and only if the yard needs a bigger sign.
+Wild Kit Co. ships one Saturday job on the public site: Lemonade Stand by Wild Kit. A parent prints a Letter 8½ × 11 sheet on the printer at home. A kid invents the name and the prices, tapes the paper to the table, and opens a real stand on the driveway. Letter at home is the default path. Poster board is extra if you want the yard.
 
 The locked lines live in @lib/brand.ts and are imported, not retyped:
 
@@ -192,7 +192,7 @@ The locked lines live in @lib/brand.ts and are imported, not retyped:
 - Master: Kids invent it. Parents make it real. Saturday happens.
 - Studio, used softly: Weekend projects for wild little kits.
 
-Print, bake, and hose are job verbs. They stay on the lemonade job. They do not go back into the face line, the master line, the hero, the footer, or the site metadata.
+Print, bake, and hose are job verbs. They do not go back into the face line, the master line, the hero, the footer, or the site metadata.
 
 Rascal is the tiny foreman: crooked mask, too-awake eyes, grey / black / cream fur. The job color is the scarf or the field behind him, never the fur. The drawing is @lib/rascal.tsx. The lines he says are @lib/rascal-hints.ts.
 
@@ -205,7 +205,7 @@ The website palette is the `:root` block in @app/globals.css. `@theme inline` in
 Four hues, confirmed against the code. The CSS writes them in lowercase. @lib/hues.ts writes the same colors in uppercase, and every hue's `ink` is `#1C1A19`.
 
 - **Primary, also lemonade (`#f5c518`).** `#F5C518` is `HUES.lemonade.bg` in @lib/hues.ts and `COLORS.lemonade` in @apps/lemonade/src/brand.ts. On the site it is `--primary`, `--lemonade`, and `--ring`. It is the hero field, the print-button fill, and the theme color in @app/layout.tsx (`HUES.lemonade.bg`).
-- **Ink (`#1c1a19`).** `#1C1A19` is `HUES` ink and `COLORS.ink`. On the site it is `--ink`, `--foreground`, `--primary-foreground`, and the other `*-foreground` tokens except `--accent-foreground`. It is the type color.
+- **Ink (`#1c1a19`).** `#1C1A19` is `HUES` ink and `COLORS.ink`. On the site it is `--ink`, `--foreground`, `--primary-foreground`, `--secondary-foreground`, `--card-foreground`, and `--popover-foreground`. It is the type color. `--muted-foreground` and `--accent-foreground` are not ink.
 - **Cream (`#fff6e8`).** `#FFF6E8` is `COLORS.cream` in @apps/lemonade/src/brand.ts and `PAPER` in @app/manifest.ts. On the site it is `--cream`, `--background`, `--card`, and `--popover`. It is the page.
 - **Coral (`#ff7a59`).** `#FF7A59` is `HUES.coral.bg` and `COLORS.coral`. On the site it is `--coral` and `--destructive`.
 
@@ -217,7 +217,7 @@ The other job fields, same files:
 
 Supporting pairs from the same `:root` block:
 
-- **Secondary (`#ffe7a8`)** with ink type. Also written `#FFE7A8` in @app/app/page.tsx. Quiet buttons and the stand tabs sit on it.
+- **Secondary (`#ffe7a8`)** with ink type. Also written `#FFE7A8` in @app/app/page.tsx. Idle stand tabs and the Parent Desk pill sit on it.
 - **Muted (`#f3e6c9`)** is a wash. **Muted foreground (`#5b564f`)** is quiet type. The same gray is `#5B564F` in @apps/lemonade/src/brand.ts.
 - **Border and input (`#ead7a2`).** `#EAD7A2` in the native `COLORS.border`.
 - **White (`#ffffff`).** Named `white` in the print rules in @app/globals.css, and `#ffffff` in @lib/download.ts. The nav hover is `white` at 40% opacity in @components/site-chrome.tsx.
@@ -251,7 +251,7 @@ The sizes below are the classes on the page. Kit and home titles grow with `clam
 - **Label.** Nunito 0.875rem (`text-sm`) at 800, often uppercase. `{typography.label}`.
 - **Nav.** Nunito 0.875rem at 800. `{typography.nav}`.
 - **Footer.** Nunito 0.875rem at 600. `{typography.footer}`.
-- **Shadcn button.** Nunito 0.875rem at 500 (`text-sm font-medium`) in @components/ui/button.tsx. `{typography.ui-button}`.
+- **UI-kit button.** Nunito 0.875rem at 500 (`text-sm font-medium`) in @components/ui/button.tsx. `{typography.ui-button}`.
 
 The open sign in @app/globals.css is Fredoka, weight 700, size `9.8cqw`, line height 0.9, letter spacing `-0.03em`. `cqw` is not a rem size, so it stays on that class.
 
@@ -291,7 +291,7 @@ The sticky header is `bg-background/90` with `backdrop-blur` and `border-b borde
 Corner radii are overridden in `@theme` in @app/globals.css. `rounded-2xl` is 2.2rem here, not the library default.
 
 - `{rounded.sm}` 0.8rem, `{rounded.md}` 1.1rem, `{rounded.lg}` 1.4rem, `{rounded.xl}` 1.8rem, `{rounded.2xl}` 2.2rem.
-- `--radius` is 1.4rem, the same as `{rounded.lg}`. The shadcn button uses `rounded-lg`.
+- `--radius` is 1.4rem, the same as `{rounded.lg}`. The button in @components/ui/button.tsx uses `rounded-lg`.
 - Public cards that set `rounded-[1.6rem]` use `{rounded.card}`. Role cards that set `rounded-[1.4rem]` use `{rounded.lg}`.
 - The open-sign fold pill in @app/globals.css is `{rounded.fold}` (999px). Nav links, the Parent Desk pill, and the fold label also use `rounded-full`.
 
@@ -304,3 +304,91 @@ The press is the `.tap` class in @app/globals.css. It transitions `transform` fo
 @components/ui/sheet.tsx moves the sheet for 200ms with `ease-in-out`. `{motion.sheet}` is that timing. The dialog overlay in @components/ui/dialog.tsx sets `duration-100` and does not name an easing, so it has no token.
 
 Nothing loops. The press uses `transform` only. The stylesheet does not mention `prefers-reduced-motion`.
+
+## Voice & Content Strategy
+
+Plain, warm words. A sentence should sound like a parent at the kitchen table, or like Rascal counting the cups. Short. Concrete. The thing in the sentence is a stand, a poster, a pitcher, a driveway, a Saturday.
+
+Locked lines stay locked. Import them from @lib/brand.ts. Do not write a fourth slogan. Do not put "print" back into the face line or the master line.
+
+- **Tone.** Warm and plain. Say the object and the next move. Skip hype, and skip a lecture. The words the house already uses are in `SAY` in @lib/brand.ts: stand, poster, menu, price, driveway, Saturday, job, kit, pack list, print, open, tape, grown-up, first name, make it real, hands-on.
+- **Capitalization.** Buttons are sentence case. The kit title and the master line are sentence case, as written. Small section labels on the kit brief (`This Saturday`, `From the house`, `The kid`) are uppercase, 0.875rem, weight 800. Nav items name the place: This Saturday, Parents, About, Privacy, The app.
+- **Terminology.** The parent owns the account. The kid invents the stand. The grown-up runs the printer. "Make it real" is the company verb. "Print" is a lemonade-job verb. One job is public. The pattern for a job name is `[Job] by Wild Kit`.
+- **Banned words.** Never use these words, except inside this list: users, platform, empower, experience, STEM, curriculum, for kids. Also leave out "for children" in a name, a subtitle, or a keyword. The store line is Lifestyle, 4+.
+- **Button labels.** A button is a verb plus an object. `Print the sold out sign`. The nine print labels on the lemonade kit follow that shape, and so does `Print this Saturday`. `Tell me when it's on the store.` is the waitlist line (`TELL_ME` in @lib/brand.ts). Nav items name a place instead. The error page button says `Try again`.
+- **What we are not.** `THIS` and `NOT_THIS` in @lib/brand.ts. A Saturday job you finish. Not a chore chart, not a lemonade game, not a payments app, not babysitter TV. No ads. No Venmo. No kid payments (`MONEY` in the same file).
+- **Empty, loading, and missed turns.** Loading (@app/loading.tsx) says `Mixing the pitcher…`. A missing page (@app/not-found.tsx) says `Wrong corner.` and `That Saturday is not on the shelf.`, then `Back to Wild Kit`. A failed page (@app/error.tsx) says `The pitcher tipped.` and `Try again. Your sales are still on this phone.`
+- **People, faces, facts.** No kid face, no kid name, and no street address in any asset. The driveway photo is the stand, the table, and the sign, taken by a grown-up. First name only, on the parent-owned account, and that name stays off the public site. Do not invent a fact, a photo, a testimonial, or a statistic.
+- **Numbers.** Money goes through `money` in @lib/money.ts: US dollars, no cents on a whole dollar, two cents when there is a fraction. The home sheet is written `Letter 8½ × 11` in `HOME_PRINT`. Saturday is the day. The sold-out sheet leaves a blank for the next day and time. Do not fill that blank.
+
+## Components
+
+Component colors, radii, and type point at the tokens above. Paths resolve from the repo root.
+
+### Print buttons on /kits/lemonade
+
+The block is the `Print` card on @app/kits/[id]/page.tsx, the section labelled `lemonade-print`. It renders only when the kit id is `lemonade`. Inside it, the buttons are in this order. Do not reorder them.
+
+1. `Print the open sign` — @components/print-open-sign.tsx. A button. It prints `#open-sign` through `window.print()`.
+2. `Print the arrow signs` — @components/print-arrow-signs.tsx. A link to the letter PDF.
+3. `Print the stand map` — @components/print-stand-map.tsx.
+4. `Print the cup tally` — @components/print-cup-tally.tsx.
+5. `Print the come-again stubs` — @components/print-come-again-stubs.tsx.
+6. `Print the cooler labels` — @components/print-cooler-labels.tsx.
+7. `Print the menu card` — @components/print-prices-menu-card.tsx.
+8. `Print the tip jar label` — @components/print-tip-jar-label.tsx.
+9. `Print the sold out sign` — @components/print-sold-out-sign.tsx.
+
+Items 2 through 9 are anchors with `target="_blank"`. Items 1 through 9 share one class: `tap no-print inline-flex h-14 items-center justify-center rounded-2xl bg-lemonade px-6 text-lg font-extrabold text-ink`. That is `{components.print-sheet-button}`.
+
+Under the card, still on that page: `Print this Saturday` (@components/print-brief.tsx, `{components.print-brief-button}`, ink fill and cream type, also a print button) and `The app` (a link to `/apps`, `{components.app-link}`, card fill, ink type, `ring-1 ring-border`).
+
+Each block puts a short uppercase label, one sentence, the preview, then the button. The heading `#lemonade-print` is the word Print. The sheets sit in `section[aria-labelledby="lemonade-print"]`.
+
+@components/bake-print.tsx and @components/print-bake-sheet.tsx are the bake-sale sheets. `visibleBakeSheets` returns nothing while `JOB_TWO_PUBLIC` is false, so the section renders nothing. The bake button, if it ever showed, would be raspberry with ink type. It stays off the public page.
+
+### Nav
+
+Public nav and footer are @components/site-chrome.tsx.
+
+The header is 3.5rem, `max-w-6xl`, `px-4`. Mark: `RascalBadge` at 36px from @lib/rascal.tsx, then the wordmark `Wild Kit` linking home. `{components.header}` is the sticky bar (`bg-background/90`, bottom border, blur). `{components.header-overlay}` is the home bar (`absolute`, `bg-lemonade/90`, no border).
+
+Links, in order: This Saturday (`/kits/lemonade`), Bake Sale, Parents (`/parents`). `{components.nav-link}` is `text-sm font-extrabold`, `rounded-full`, `px-3 py-2`, hover `bg-white/40`. Bake Sale is @components/bake-sale-link.tsx. `bakeSaleHref` in @lib/discovery.ts returns null while `JOB_TWO_PUBLIC` is false, and the link renders nothing.
+
+Home hero links on @app/page.tsx, in a row: This Saturday (`{components.home-link}`, ink fill, cream type), Bake Sale (the same hidden link), and `Tell me when it's on the store.` (`{components.home-link-quiet}`, cream fill, ink type).
+
+The stand, after setup, uses a different bar. @components/stand-shell.tsx pins five tabs to the bottom: Sell, Menu, Mix, Look, Tell. Idle is `{components.stand-tab}` (secondary fill). The current tab is `{components.stand-tab-active}` (primary fill, ink type). Parent Desk is a secondary pill to `/stand/parent`. @components/family-chrome.tsx is the other in-app header, `max-w-lg`, Rascal icon, and the same Parent Desk pill.
+
+### Footer
+
+Same file, @components/site-chrome.tsx. `{components.footer}`: top border, cream ground, muted type, `text-sm font-semibold`, `max-w-6xl`, `px-4 py-6`. The first line is ink: `Wild Kit Co. · getwildkit.com ·` and `STUDIO` from @lib/brand.ts.
+
+Links, underlined, in order: This Saturday, Bake Sale (hidden, same helper), The app (`/apps`), Parents, About, Privacy. `HANDLE` from @lib/brand.ts is text in a `span`. It is not a link.
+
+### Cards
+
+The public card is a section, not the primitive in @components/ui/card.tsx: `rounded-[1.6rem] bg-card p-5 ring-1 ring-border`. `{components.card}`. Used for the kit brief, the print block, and the blocks in @components/driveway-photo.tsx.
+
+Role cards on the kit page are `{components.role-card}`: `rounded-[1.4rem]`, `p-4`, ink type. The kid card is sky. The grown-up card is leaf. The done card is coral and spans the row. From the house, each supply is a lemonade row with ink type and `rounded-2xl`.
+
+@components/ui/card.tsx is the primitive in the kit: `rounded-xl` (which is `{rounded.xl}`, 1.8rem, because the theme overrides it), `bg-card`, `ring-foreground/10`, padding from `--card-spacing`. The public kit page does not render that primitive. Do not nest a card inside a card.
+
+@components/ui/button.tsx `{components.button-primary}` is the small default: primary fill, ink type, `rounded-lg`, `h-8`, `text-sm font-medium`. The error page overrides the height and the radius. The public print buttons are not this component.
+
+## Do's and Don'ts
+
+- Do read DESIGN.md before changing UI.
+- Do import face, master, studio, and the print lines from @lib/brand.ts. Do not hardcode a second master line.
+- Do keep Letter 8½ × 11 at home as the first path. Poster board stays optional.
+- Do set type on coral, leaf, raspberry, sky, and lemonade to `{colors.ink}`. White on coral is 2.57:1. Ink on coral is 6.75:1.
+- Do keep the nine lemonade print buttons in the order listed under Components.
+- Do name a button with a verb and an object, the way `Print the sold out sign` does.
+- Do keep Rascal grey, black, and cream, with the crooked mask. The job color is the scarf or the field. Drawing stays in @lib/rascal.tsx.
+- Do leave the driveway photo as a grown-up shot of the stand. No kid face, no kid name, no address.
+- Don't add a font or a color without updating the tokens in this file. Fredoka and Nunito are the website faces. Liberation Sans is the scripted sheet face.
+- Don't use gradient text, neon, icon-tile grids, nested cards, or glow halos.
+- Don't put an eyebrow kicker above a heading.
+- Don't link to `/kits/bake-sale` or `/pack`. Those surfaces stay hidden while `JOB_TWO_PUBLIC` and `STAND_PACK_PUBLIC` are false. No public Bake Sale until a driveway photo exists.
+- Don't put print, bake, or hose into the face line, the master line, the hero, the footer, or the site metadata.
+- Don't name another company on a public page.
+- Don't invent a fact, a photo, a testimonial, or a statistic. Don't draw a kid's face.
