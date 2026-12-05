@@ -140,11 +140,17 @@ test("lemonade JSON-LD lists the printables and invents nothing else", () => {
   assert.equal(h1.includes("lemonadeJsonLd"), false);
 });
 
-test("search copy skips the banned words", () => {
-  const banned = ["users", "platform", "empower", "experience", "stem", "curriculum", "for kids"];
-  const copy = `${LEMONADE_SEARCH_TITLE}\n${LEMONADE_SEARCH_DESCRIPTION}\n${lemonadeJsonLd()}`.toLowerCase();
+test("lemonade search copy stays off the share denylist", () => {
+  const share = readFileSync("lib/seo.test.ts", "utf8");
+  const list = share.match(/const banned = (\[[\s\S]*?\])/);
+  assert.ok(list?.[1]);
+  const banned = JSON.parse(list[1]) as string[];
+  const copy = readFileSync("lib/lemonade-share.ts", "utf8").toLowerCase();
+  const page = readFileSync("app/kits/[id]/page.tsx", "utf8");
+  const added = page.slice(page.indexOf("LEMONADE_SEARCH_TITLE"));
   for (const word of banned) {
     assert.equal(copy.includes(word), false, word);
+    assert.equal(added.toLowerCase().includes(word), false, word);
   }
 });
 
