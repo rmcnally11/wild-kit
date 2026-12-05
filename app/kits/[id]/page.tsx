@@ -12,6 +12,7 @@ import { PrintCoolerLabels } from "@/components/print-cooler-labels";
 import { PrintCupTally } from "@/components/print-cup-tally";
 import { PrintOpenSign } from "@/components/print-open-sign";
 import { PrintPricesMenuCard } from "@/components/print-prices-menu-card";
+import { PrintSoldOutSign } from "@/components/print-sold-out-sign";
 import { PrintStandMap } from "@/components/print-stand-map";
 import { PrintTipJarLabel } from "@/components/print-tip-jar-label";
 import { SiteChrome } from "@/components/site-chrome";
@@ -260,6 +261,24 @@ export default async function KitPage({ params }: Props) {
                 </div>
                 <div className="mt-4">
                   <PrintTipJarLabel />
+                </div>
+              </div>
+              <div className="mt-8">
+                <p className="text-sm font-extrabold uppercase">Sold out sign</p>
+                <p className="mt-1 font-semibold">
+                  One letter sheet. Tape it to the table or front door when the pitcher runs dry.
+                </p>
+                <div className="mt-3 sm:max-w-sm">
+                  <Image
+                    src="/print/sold-out-sign-letter.png"
+                    alt="Sold out sign. Sold out. We squeezed the last drop today. Back next Saturday, with lines for the next day and time."
+                    width={1224}
+                    height={1584}
+                    className="h-auto w-full rounded-2xl ring-1 ring-ink/10"
+                  />
+                </div>
+                <div className="mt-4">
+                  <PrintSoldOutSign />
                 </div>
               </div>
             </div>

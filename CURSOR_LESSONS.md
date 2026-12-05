@@ -146,3 +146,21 @@ The home title already says Wild Kit. A string title there becomes `Wild Kit —
 A child `openGraph` object replaces the layout's `openGraph`, images included. The public pages set the image again. The card is `public/og.png`, 1200×630, a static file. It is not an `opengraph-image` route, so the build does not fetch a font.
 
 `JOB_TWO_PUBLIC` and `STAND_PACK_PUBLIC` stay false. A fresh `next start` after `npm run build` returned `/kits/lemonade` 200 with one `Wild Kit` in the title, `/kits/bake-sale` 404, and `/kits/fort` 404. The sitemap is still the six public paths. `/pack` has no canonical. With `VERCEL_ENV` unset, `/pack` is still 200.
+
+## 2026-12-05 — Sold out sign type is ink on coral
+
+The sold-out sign is ReportLab, same family as the tip jar label. `scripts/build-sold-out-sign.py` draws one Letter page. The MediaBox is `[ 0 0 612 792 ]`. Cream is the page field. A 50 pt margin holds a white card with a 3 pt ink border and a 210 pt coral band clipped to the top.
+
+Coral `#FF7A59` (`1 .478431 .34902`), lemonade `#F5C518` (`.960784 .772549 .094118`), and ink `#1C1A19` are read from `lib/hues.ts`. Ink on that coral is about 6.8:1. White on it is about 2.6:1. The 74 pt "SOLD OUT!" and the 18 pt "We squeezed the last drop today." are ink. The cream pill is the page field, and the type on it is ink. Cream on coral is about 2.4:1 and is not the type.
+
+`_make_preamble` writes the canvas font into the page resources. The default name is Helvetica, and it is not embedded. `initialFontName` and `setFont` are Liberation Sans before any drawing, so Helvetica stays out. `pdffonts` lists only embedded Liberation Sans and Liberation Sans Bold.
+
+The words are in the ASCII85 + Flate content stream. A TTF draw still leaves the letters there. `/Length` is the last key on that stream, so the tip-jar walker finds them. Two Flate-only streams are font maps. ASCII85-decoding them throws. Skip a stream unless the dictionary says `ASCII85Decode`.
+
+`/Type /Page` is a prefix of `/Type /Pages`. A substring count of that is 2 on a one-page file. Count pages with the MediaBox.
+
+`pdftoppm -png -r 144` writes the preview at 1224 × 1584. Two runs with `invariant=1` write the same PDF bytes and the same PNG bytes. The preview still needs `naturalWidth` before a shot.
+
+The button sits after "Print the tip jar label". `JOB_TWO_PUBLIC` and `STAND_PACK_PUBLIC` stay false. The menu card sha256 still starts `c88a4db2`. The tip jar label sha256 still starts `bf2fa61a`.
+
+A new commit gets a new deployment host. Mint the share link on the host you sweep.
