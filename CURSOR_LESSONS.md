@@ -176,3 +176,17 @@ A new commit gets a new deployment host. Mint the share link on the host you swe
 The sold-out script's quiet gray is `Color(0x5A / 255, 0x52 / 255, 0x4C / 255)` in `scripts/build-sold-out-sign.py`. It is not written as a hex, and it is not `--muted-foreground` `#5b564f`. A hex in `DESIGN.md` has to grep in source. That gray does not.
 
 `JOB_TWO_PUBLIC` and `STAND_PACK_PUBLIC` stay false.
+
+## 2026-12-05 — A finished lemonade title must be absolute
+
+`title.template` in `app/layout.tsx` is `%s · Wild Kit`. A search title that already ends with `| Wild Kit` becomes `… | Wild Kit · Wild Kit` if it is a plain string. Open Graph and Twitter do not use that template, so they need the same finished string. `publicPageMetadata` with `absolute: true` sets both. The home page already does this. The lemonade kit does it now. Other kits still pass `kit.name`, and the template adds the brand once.
+
+The description names the nine print buttons in page order, then `Letter 8½ × 11 at home` with the spaces from `HOME_PRINT`. It is 153 characters. `Free` is on that line because the open sign calls `window.print()` and the other eight buttons are plain links to `public/print/*.pdf`. There is no middleware and no checkout on those buttons. The $4 Saturday Stand Pack is a different route. It is not these files.
+
+`lib/lemonade-share.ts` does not import `./brand`. A node test can import `./brand.ts`. Next's typecheck reports TS5097 on that extension. The origin in the JSON-LD is the same string as `metadataBase`, and the test reads `app/layout.tsx` to keep them together.
+
+The JSON-LD is a `CreativeWork` with `hasPart` for the nine printables. The open sign has no `contentUrl`. The letter PDFs do. There is no rating, price, or offer. The visible `h1` stays `Lemonade Stand`.
+
+`JOB_TWO_PUBLIC` and `STAND_PACK_PUBLIC` stay false. A build with `VERCEL_ENV=production` returned `/kits/lemonade` 200, `/kits/bake-sale` 404, and `/pack` 404. With `VERCEL_ENV` unset, `/pack` is still 200, same as a preview. Do not change `standPackServed` to make the preview 404.
+
+A new commit gets a new deployment host. Mint the share link on the host you sweep.

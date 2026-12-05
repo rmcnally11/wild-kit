@@ -21,6 +21,7 @@ import { HOME_PRINT, JOB_TWO_PUBLIC, STAND_CASH } from "@/lib/brand";
 import { hueOf } from "@/lib/hues";
 import { kitIdForPublicSlug, publicKitSlugs } from "@/lib/kit-routes";
 import { kitById } from "@/lib/kits";
+import { lemonadeJsonLd, LEMONADE_SEARCH_DESCRIPTION, LEMONADE_SEARCH_TITLE } from "@/lib/lemonade-share";
 import { publicPageMetadata } from "@/lib/page-share";
 
 type Props = { params: Promise<{ id: string }> };
@@ -42,6 +43,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
   const kit = kitFromSlug(id);
   if (!kit) return { title: "That Saturday" };
+  if (kit.id === "lemonade") {
+    return publicPageMetadata({
+      path: `/kits/${id}`,
+      title: LEMONADE_SEARCH_TITLE,
+      description: LEMONADE_SEARCH_DESCRIPTION,
+      absolute: true,
+    });
+  }
   return publicPageMetadata({
     path: `/kits/${id}`,
     title: kit.name,
@@ -59,6 +68,9 @@ export default async function KitPage({ params }: Props) {
   return (
     <SiteChrome>
       <main className="bg-cream">
+        {kit.id === "lemonade" ? (
+          <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: lemonadeJsonLd() }} />
+        ) : null}
         <section className="px-4 py-10" style={{ background: hue.bg, color: hue.ink }}>
           <div className="mx-auto w-full max-w-3xl">
             <p className="text-sm font-extrabold uppercase opacity-80">{kit.listing}</p>
