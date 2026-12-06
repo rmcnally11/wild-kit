@@ -2,8 +2,9 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 
-import { DEVELOPER, FACE_LINE, JOB_TWO_PUBLIC, MASTER, STAND_PACK_PUBLIC } from "./brand.ts";
+import { DEVELOPER, JOB_TWO_PUBLIC, MASTER, STAND_PACK_PUBLIC } from "./brand.ts";
 import { sitemapPages } from "./discovery.ts";
+import { HOME_SEARCH_DESCRIPTION, HOME_SEARCH_TITLE } from "./home-share.ts";
 import { kitById } from "./kits.ts";
 import {
   SHARE_HEIGHT,
@@ -50,11 +51,10 @@ test("lemonade title uses the kit name, so Wild Kit is said once", () => {
 test("home and lemonade carry canonical, Open Graph, and Twitter", () => {
   const paths = publicPaths();
   const alt = shareImageAlt(DEVELOPER, MASTER);
-  const homeTitle = `Wild Kit — ${FACE_LINE}`;
   const home = shareMetadata({
     path: "/",
-    title: homeTitle,
-    description: MASTER,
+    title: HOME_SEARCH_TITLE,
+    description: HOME_SEARCH_DESCRIPTION,
     absolute: true,
     imageAlt: alt,
     publicPaths: paths,
@@ -67,13 +67,19 @@ test("home and lemonade carry canonical, Open Graph, and Twitter", () => {
     publicPaths: paths,
   });
 
-  assert.equal(home.title && typeof home.title === "object" ? home.title.absolute : "", homeTitle);
-  assert.equal(wildKitCount(homeTitle), 1);
+  assert.equal(home.title && typeof home.title === "object" ? home.title.absolute : "", HOME_SEARCH_TITLE);
+  assert.equal(home.description, HOME_SEARCH_DESCRIPTION);
+  assert.equal(wildKitCount(HOME_SEARCH_TITLE), 1);
   assert.equal(home.alternates?.canonical, "/");
   assert.equal(home.openGraph?.url, "/");
-  assert.equal(home.openGraph && "title" in home.openGraph ? home.openGraph.title : "", homeTitle);
+  assert.equal(home.openGraph && "title" in home.openGraph ? home.openGraph.title : "", HOME_SEARCH_TITLE);
+  assert.equal(home.openGraph?.description, HOME_SEARCH_DESCRIPTION);
   assert.equal(home.twitter?.card, "summary_large_image");
-  assert.equal(home.twitter && "title" in home.twitter ? home.twitter.title : "", homeTitle);
+  assert.equal(home.twitter && "title" in home.twitter ? home.twitter.title : "", HOME_SEARCH_TITLE);
+  assert.equal(
+    home.twitter && "description" in home.twitter ? home.twitter.description : "",
+    HOME_SEARCH_DESCRIPTION,
+  );
 
   assert.equal(kit.alternates?.canonical, "/kits/lemonade");
   assert.equal(kit.openGraph?.url, "/kits/lemonade");
