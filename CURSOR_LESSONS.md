@@ -190,3 +190,15 @@ The JSON-LD is a `CreativeWork` with `hasPart` for the nine printables. The open
 `JOB_TWO_PUBLIC` and `STAND_PACK_PUBLIC` stay false. A build with `VERCEL_ENV=production` returned `/kits/lemonade` 200, `/kits/bake-sale` 404, and `/pack` 404. With `VERCEL_ENV` unset, `/pack` is still 200, same as a preview. Do not change `standPackServed` to make the preview 404.
 
 A new commit gets a new deployment host. Mint the share link on the host you sweep.
+
+## 2026-12-06 — The homepage canonical has no trailing slash
+
+The suggested homepage description was 160 characters. Under 155, the lead is two sentences and the sheet list stays. It is 153 characters. The title is `Free Printable Lemonade Stand Kit | Wild Kit`, 44 characters, with `absolute: true`.
+
+`metadataBase` is `https://www.getwildkit.com`. A page path of `/` renders the canonical and `og:url` as that origin, with no trailing slash. The JSON-LD `url` uses the same string. `origin + "/"` does not match the tag.
+
+The script is one `@graph`: WebSite, then Organization `Wild Kit Co.` The website description is the meta description. There is no price, offer, or rating. `/about` does not get that script. The layout title template still turns other pages into `About · Wild Kit`.
+
+`JOB_TWO_PUBLIC` and `STAND_PACK_PUBLIC` stay false. A fresh `next start` returned `/` 200 with the new title, `/kits/lemonade` 200 with `Printable Lemonade Stand Signs and Kit | Wild Kit`, and `/kits/bake-sale` 404.
+
+A new commit gets a new deployment host. Mint the share link on the host you sweep.
