@@ -9,12 +9,13 @@ import { SiteChrome } from "@/components/site-chrome";
 import { StandTable } from "@/components/stand-table";
 import { TellMe } from "@/components/tell-me";
 import { FACE_LINE, IF_HE_ASKS, MASTER, ONE_JOB, STEPS, TELL_ME } from "@/lib/brand";
+import { homeJsonLd, HOME_SEARCH_DESCRIPTION, HOME_SEARCH_TITLE } from "@/lib/home-share";
 import { publicPageMetadata } from "@/lib/page-share";
 
 export const metadata: Metadata = publicPageMetadata({
   path: "/",
-  title: `Wild Kit — ${FACE_LINE}`,
-  description: MASTER,
+  title: HOME_SEARCH_TITLE,
+  description: HOME_SEARCH_DESCRIPTION,
   absolute: true,
 });
 
@@ -24,6 +25,7 @@ export default function BrandPage() {
   return (
     <SiteChrome overlay>
       <main>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: homeJsonLd() }} />
         <section className="bg-lemonade text-ink">
           <div className="mx-auto grid w-full max-w-6xl items-center gap-10 px-4 pt-20 pb-10 md:grid-cols-2 md:pt-24 md:pb-14">
             <div>
