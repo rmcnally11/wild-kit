@@ -2,6 +2,7 @@
   "buildCommand": "npx expo export --platform web --output-dir dist",
   "outputDirectory": "dist",
   "framework": null,
+  "ignoreCommand": "git diff --quiet HEAD^ HEAD -- . ':(exclude)*.md' ':(exclude)**/*.md' ':(exclude)docs/**' || exit 1",
   "rewrites": [
     { "source": "/setup", "destination": "/setup.html" },
     { "source": "/invent", "destination": "/invent.html" },
