@@ -202,3 +202,15 @@ The script is one `@graph`: WebSite, then Organization `Wild Kit Co.` The websit
 `JOB_TWO_PUBLIC` and `STAND_PACK_PUBLIC` stay false. A fresh `next start` returned `/` 200 with the new title, `/kits/lemonade` 200 with `Printable Lemonade Stand Signs and Kit | Wild Kit`, and `/kits/bake-sale` 404.
 
 A new commit gets a new deployment host. Mint the share link on the host you sweep.
+
+## 2026-12-07 — Dependabot ignores @types/node majors
+
+Dependabot pull request #43 moved `@types/node` from 20.19.43 to 26.6.11 and the range from `^20` to `^26`. rmcnally11 closed it on 2026-12-07, with `merged_at` empty. `package.json` still ranges `@types/node` at `^20`. The lockfile still resolves 20.19.43. CI installs Node 22. The wild-kit and lemonade-stand Vercel projects both set `nodeVersion` to 24.x. The #44 squash message says production stays on Node 20.
+
+The close comment points at #44. #44 added an `ignore` entry under the npm ecosystem in `.github/dependabot.yml`. `dependency-name` is `@types/node`. `update-types` is `version-update:semver-major`. The `npm-minor-and-patch` group still matches `*` for `minor` and `patch`, so those updates still open together.
+
+Close the oversized Dependabot pull request with a note that points at the pin pull request. On #43 the note names #44. Dependabot then commented that `@types/node` is no longer being updated.
+
+Dependabot force-pushed #43 (`head_ref_force_pushed` to `2448ae65`) before the close. Merge a Dependabot or config pull request with `gh pr merge --match-head-commit <sha>`. The merge is refused when the head SHA has changed.
+
+The lemonade-stand project builds this repo from `apps/lemonade`. Its `ignoreCommand` diffs `.` in that directory, markdown and `docs/` excluded, and a quiet diff exits 0. Vercel cancels the deployment and links the ignored-build-step doc. A commit that only touches repo-root package files or `.github` leaves `apps/lemonade` unchanged, so the cancel is expected, and production stays on the last ready build. The #44 production deployment `dpl_CZQD9UDJHQPpL5nfwRr6AHvWKdgi` is canceled. #42 and #45 canceled the same way. The last ready lemonade-stand production deployment is #41 (`6fec901`). The alias `lemonade-stand-bobby-204e.vercel.app` serves that deployment's HTML. The wild-kit project built #44, and that production deployment is ready. After a merge like this, curl `https://www.getwildkit.com` and `https://lemonade-stand-bobby-204e.vercel.app`. Both returned HTTP 200 on 2026-12-08.
