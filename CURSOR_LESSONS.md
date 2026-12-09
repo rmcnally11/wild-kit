@@ -219,7 +219,7 @@ The lemonade-stand project builds this repo from `apps/lemonade`. Its `ignoreCom
 
 The hot cocoa menu is ReportLab, same family as the sold-out sign. `scripts/build-hot-cocoa-menu.py` draws one Letter page. The MediaBox is `[ 0 0 612 792 ]`. Raspberry `#E85D75` (`.909804 .364706 .458824`) and lemonade come from `lib/hues.ts`. Cream and muted are not hues. Muted is `--muted-foreground` `#5b564f` (`.356863 .337255 .309804`). The sold-out quiet gray is a different color.
 
-`$` sits `stringWidth("Whipped cream") + 24` after the label origin. `pdftotext -bbox` reports `cream` xMax and `$` xMin 24 pt apart. That box is the advance, not the ink edge. The ink gap is about 1.7 pt wider because of the side bearings on `m` and `$`.
+`$` sits `stringWidth("Whipped cream") + 24` after the label origin. `pdftotext -bbox` reports `cream` xMax and `$` xMin 24 pt apart. That box is the advance, not the ink edge. The ink gap is about 1.7 pt wider because of the side bearings on `m` and `$`. The write-in line is 2 pt under that baseline. On the baseline it runs through the foot of the `$`.
 
 Cream is `1 .964706 .909804`. A search for `.909804` also hits the cream blue channel. Match the full raspberry triple. The words are in the ASCII85 + Flate content stream. `/Length` is the last key, so the sold-out walker finds them. Helvetica stays out when `initialFontName` and `setFont` are Liberation before drawing. `100%` is the only digit on the sheet. The four `($)` marks are blanks.
 

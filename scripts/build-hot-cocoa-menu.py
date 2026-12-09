@@ -217,7 +217,8 @@ def build_pdf(path: Path, raspberry: Color, ink: Color, lemonade: Color) -> None
         sheet.setFont("WK-Bold", 22)
         sheet.drawString(label_x, y, row)
         sheet.drawString(dollar_x, y, "$")
-        sheet.line(line_x, y, line_end, y)
+        # 2 pt under the baseline, so the line sits under the dollar instead of through its foot.
+        sheet.line(line_x, y - 2, line_end, y - 2)
 
     sheet.setFillColor(ink)
     sheet.setFont("WK-Bold", 15)

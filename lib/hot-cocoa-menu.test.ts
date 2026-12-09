@@ -94,6 +94,18 @@ test("the hot cocoa menu is one letter sheet", () => {
   assert.equal(text.includes(".356863 .337255 .309804"), true);
   assert.equal(text.split("[4 3] 0 d").length - 1, 1);
   assert.equal(text.split("($)").length - 1, 4);
+  // The line sits 2 pt under the baseline so it clears the foot of the dollar.
+  for (const line of [
+    "305.8076 404 m 514 404 l",
+    "305.8076 340.6667 m 514 340.6667 l",
+    "305.8076 277.3333 m 514 277.3333 l",
+    "305.8076 214 m 514 214 l",
+  ]) {
+    assert.equal(text.includes(line), true, line);
+  }
+  for (const baseline of ["305.8076 406 m", "305.8076 342.6667 m", "305.8076 279.3333 m", "305.8076 216 m"]) {
+    assert.equal(text.includes(baseline), false, baseline);
+  }
   const shown = shownWords(text);
   const withoutPercent = shown.replaceAll("100%", "");
   assert.equal(/\d/.test(withoutPercent), false);
