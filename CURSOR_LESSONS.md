@@ -214,3 +214,15 @@ Close the oversized Dependabot pull request with a note that points at the pin p
 Dependabot force-pushed #43 (`head_ref_force_pushed` to `2448ae65`) before the close. Merge a Dependabot or config pull request with `gh pr merge --match-head-commit <sha>`. The merge is refused when the head SHA has changed.
 
 The lemonade-stand project builds this repo from `apps/lemonade`. Its `ignoreCommand` diffs `.` in that directory, markdown and `docs/` excluded, and a quiet diff exits 0. Vercel cancels the deployment and links the ignored-build-step doc. A commit that only touches repo-root package files or `.github` leaves `apps/lemonade` unchanged, so the cancel is expected, and production stays on the last ready build. The #44 production deployment `dpl_CZQD9UDJHQPpL5nfwRr6AHvWKdgi` is canceled. #42 and #45 canceled the same way. The last ready lemonade-stand production deployment is #41 (`6fec901`). The alias `lemonade-stand-bobby-204e.vercel.app` serves that deployment's HTML. The wild-kit project built #44, and that production deployment is ready. After a merge like this, curl `https://www.getwildkit.com` and `https://lemonade-stand-bobby-204e.vercel.app`. Both returned HTTP 200 on 2026-12-08.
+
+## 2026-12-09 — The hot cocoa dollar gap is the advance width
+
+The hot cocoa menu is ReportLab, same family as the sold-out sign. `scripts/build-hot-cocoa-menu.py` draws one Letter page. The MediaBox is `[ 0 0 612 792 ]`. Raspberry `#E85D75` (`.909804 .364706 .458824`) and lemonade come from `lib/hues.ts`. Cream and muted are not hues. Muted is `--muted-foreground` `#5b564f` (`.356863 .337255 .309804`). The sold-out quiet gray is a different color.
+
+`$` sits `stringWidth("Whipped cream") + 24` after the label origin. `pdftotext -bbox` reports `cream` xMax and `$` xMin 24 pt apart. That box is the advance, not the ink edge. The ink gap is about 1.7 pt wider because of the side bearings on `m` and `$`.
+
+Cream is `1 .964706 .909804`. A search for `.909804` also hits the cream blue channel. Match the full raspberry triple. The words are in the ASCII85 + Flate content stream. `/Length` is the last key, so the sold-out walker finds them. Helvetica stays out when `initialFontName` and `setFont` are Liberation before drawing. `100%` is the only digit on the sheet. The four `($)` marks are blanks.
+
+`JOB_TWO_PUBLIC` and `STAND_PACK_PUBLIC` stay false. The menu card sha256 still starts `c88a4db2`. The tip jar label sha256 still starts `bf2fa61a`. The sold-out sign sha256 still starts `16da1d1f`.
+
+A new commit gets a new deployment host. Mint the share link on the host you sweep.
