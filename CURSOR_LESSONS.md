@@ -225,4 +225,6 @@ Cream is `1 .964706 .909804`. A search for `.909804` also hits the cream blue ch
 
 `JOB_TWO_PUBLIC` and `STAND_PACK_PUBLIC` stay false. The menu card sha256 still starts `c88a4db2`. The tip jar label sha256 still starts `bf2fa61a`. The sold-out sign sha256 still starts `16da1d1f`.
 
+`ignoreCommand` in `vercel.json` looks at `HEAD^..HEAD`, not the whole branch. A tip commit that is only markdown exits 0 and the preview is canceled, even when earlier commits in that push change the app. Both projects did that on the first hot cocoa push. The next commit has to touch a file that is not markdown.
+
 A new commit gets a new deployment host. Mint the share link on the host you sweep.

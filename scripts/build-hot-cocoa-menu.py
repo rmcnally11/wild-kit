@@ -197,7 +197,7 @@ def build_pdf(path: Path, raspberry: Color, ink: Color, lemonade: Color) -> None
     for row in ROWS:
         require_fit(sheet, "WK-Bold", 22, row, widest)
 
-    # 24 pt of space after the widest label, then the dollar.
+    # 24 pt after the widest label's advance. pdftotext -bbox reads that as cream xMax to $ xMin.
     dollar_x = label_x + widest + 24
     line_x = dollar_x + 20
     line_end = BOX_X + BOX_W - BOX_PAD
