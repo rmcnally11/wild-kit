@@ -213,12 +213,13 @@ def build_pdf(path: Path, raspberry: Color, ink: Color, lemonade: Color) -> None
     sheet.setStrokeColor(ink)
     sheet.setLineWidth(1.5)
     for index, row in enumerate(ROWS):
-        y = first_y - index * row_step
+        baseline = first_y - index * row_step
+        line_y = baseline - 2
         sheet.setFont("WK-Bold", 22)
-        sheet.drawString(label_x, y, row)
-        sheet.drawString(dollar_x, y, "$")
-        # 2 pt under the baseline, so the line sits under the dollar instead of through its foot.
-        sheet.line(line_x, y - 2, line_end, y - 2)
+        sheet.drawString(label_x, baseline, row)
+        sheet.drawString(dollar_x, baseline, "$")
+        # Under the baseline, so the line sits under the dollar instead of through its foot.
+        sheet.line(line_x, line_y, line_end, line_y)
 
     sheet.setFillColor(ink)
     sheet.setFont("WK-Bold", 15)

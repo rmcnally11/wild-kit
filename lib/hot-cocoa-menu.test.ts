@@ -94,18 +94,6 @@ test("the hot cocoa menu is one letter sheet", () => {
   assert.equal(text.includes(".356863 .337255 .309804"), true);
   assert.equal(text.split("[4 3] 0 d").length - 1, 1);
   assert.equal(text.split("($)").length - 1, 4);
-  // The line sits 2 pt under the baseline so it clears the foot of the dollar.
-  for (const line of [
-    "305.8076 404 m 514 404 l",
-    "305.8076 340.6667 m 514 340.6667 l",
-    "305.8076 277.3333 m 514 277.3333 l",
-    "305.8076 214 m 514 214 l",
-  ]) {
-    assert.equal(text.includes(line), true, line);
-  }
-  for (const baseline of ["305.8076 406 m", "305.8076 342.6667 m", "305.8076 279.3333 m", "305.8076 216 m"]) {
-    assert.equal(text.includes(baseline), false, baseline);
-  }
   const shown = shownWords(text);
   const withoutPercent = shown.replaceAll("100%", "");
   assert.equal(/\d/.test(withoutPercent), false);
@@ -123,6 +111,31 @@ test("the hot cocoa menu is one letter sheet", () => {
     "curriculum",
   ]) {
     assert.equal(lowered.includes(banned), false, banned);
+  }
+});
+
+test("each write-in line sits under its row baseline", () => {
+  const text = sheetText();
+  const baselines = [...text.matchAll(/1 0 0 1 [\d.]+ ([\d.]+) Tm \/F1\+0 22 Tf [\d.]+ TL \(\$\) Tj/g)].map((mark) =>
+    Number(mark[1]),
+  );
+  assert.equal(baselines.length, 4);
+  const lines = [...text.matchAll(/([\d.]+) ([\d.]+) m ([\d.]+) ([\d.]+) l/g)]
+    .map((mark) => ({
+      x1: Number(mark[1]),
+      y1: Number(mark[2]),
+      x2: Number(mark[3]),
+      y2: Number(mark[4]),
+    }))
+    .filter((line) => Math.abs(line.y1 - line.y2) < 0.01 && line.x2 - line.x1 >= 150 && line.y1 > 150);
+  assert.equal(lines.length, 4);
+  for (const baseline of baselines) {
+    const line = lines
+      .filter((item) => item.x1 > 200)
+      .sort((a, b) => Math.abs(a.y1 - baseline) - Math.abs(b.y1 - baseline))[0];
+    assert.ok(line, `missing write-in line for baseline ${baseline}`);
+    assert.ok(line.y1 < baseline, `write-in line at ${line.y1} is not below baseline ${baseline}`);
+    assert.ok(Math.abs(baseline - line.y1 - 2) < 0.05, `drop is ${baseline - line.y1}`);
   }
 });
 
