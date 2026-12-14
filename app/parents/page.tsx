@@ -12,15 +12,15 @@ import {
   IF_HE_ASKS,
   LEGAL_LINE,
   LEGAL_RULES,
-  OPEN_WITH_SATURDAY,
   PARENT_OWNED,
 } from "@/lib/brand";
 import { publicPageMetadata } from "@/lib/page-share";
 
 export const metadata: Metadata = publicPageMetadata({
   path: "/parents",
-  title: "For Parents",
-  description: `${OPEN_WITH_SATURDAY} ${IF_HE_ASKS}`,
+  title: "For the grown-up",
+  description:
+    "Print the letter at home, stay with the stand, and open on Saturday. Parent-owned. First name only.",
 });
 
 export default function ParentsPage() {
@@ -31,7 +31,7 @@ export default function ParentsPage() {
           <div className="mx-auto w-full max-w-3xl px-4 py-10 md:py-14">
             <p className="text-sm font-extrabold tracking-wide uppercase">For parents</p>
             <h1 className="font-display mt-2 text-[clamp(2.4rem,8vw,4rem)] leading-[0.92]">
-              {OPEN_WITH_SATURDAY}
+              You print it. You stay close. Then Saturday.
             </h1>
             <p className="mt-4 text-lg font-semibold">{IF_HE_ASKS}</p>
             <p className="mt-3 font-semibold">
