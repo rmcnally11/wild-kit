@@ -1,9 +1,31 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
+import { registerHooks } from "node:module";
+import path from "node:path";
 import test from "node:test";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
 import { OPEN_WITH_SATURDAY } from "./brand.ts";
 import { renderedTitle } from "./seo.ts";
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+
+registerHooks({
+  resolve(specifier, context, nextResolve) {
+    if (!specifier.startsWith("@/")) return nextResolve(specifier, context);
+    const base = path.join(root, specifier.slice(2));
+    const candidates = [
+      base,
+      `${base}.ts`,
+      `${base}.tsx`,
+      path.join(base, "index.ts"),
+      path.join(base, "index.tsx"),
+    ];
+    const hit = candidates.find((file) => existsSync(file));
+    if (!hit) return nextResolve(specifier, context);
+    return nextResolve(pathToFileURL(hit).href, context);
+  },
+});
 
 const BANNED = [
   "users",
@@ -70,11 +92,102 @@ test("about and parents have different headlines, titles, and descriptions", () 
   assert.equal(parentsDescription.includes("Saturday"), true);
 });
 
+const CHANGED = [
+  "app/about/page.tsx",
+  "app/parents/page.tsx",
+  "components/saturday-sheet-form.tsx",
+  "app/api/next-sheet/route.ts",
+  "lib/saturday-sheet.ts",
+];
+
 test("changed pages skip the banned words", () => {
-  for (const path of ["app/about/page.tsx", "app/parents/page.tsx"]) {
+  for (const path of CHANGED) {
     const text = source(path).toLowerCase();
     for (const word of BANNED) {
       assert.equal(text.includes(word), false, `${path} includes ${word}`);
     }
   }
+});
+
+test("the saturday sheet form stays off unless EMAIL_FORM_PUBLIC is true", async () => {
+  const { emailFormPublic } = await import("./saturday-sheet.ts");
+  assert.equal(emailFormPublic(undefined), false);
+  assert.equal(emailFormPublic(""), false);
+  assert.equal(emailFormPublic("false"), false);
+  assert.equal(emailFormPublic("TRUE"), false);
+  assert.equal(emailFormPublic("true"), true);
+
+  const about = source("app/about/page.tsx");
+  assert.match(
+    about,
+    /\{emailFormPublic\(process\.env\.EMAIL_FORM_PUBLIC\) \? <SaturdaySheetForm \/> : null\}/,
+  );
+  assert.equal(about.split("<SaturdaySheetForm />").length - 1, 1);
+  assert.equal(source("app/parents/page.tsx").includes("SaturdaySheetForm"), false);
+});
+
+test("a bad email is rejected out loud and a good one is accepted", async () => {
+  const { SHEET_LINE, SHEET_NEED, sheetReply } = await import("./saturday-sheet.ts");
+  const { POST } = await import("../app/api/next-sheet/route.ts");
+  assert.equal(SHEET_LINE, "Get next Saturday's sheet first.");
+  assert.equal(SHEET_NEED, "Need a grown-up email.");
+
+  const local = sheetReply("not-an-email");
+  assert.equal(local.status, 400);
+  if (local.status !== 400) return;
+  assert.equal(local.body.error, SHEET_NEED);
+
+  const bad = await POST(
+    new Request("http://localhost/api/next-sheet", {
+      method: "POST",
+      body: JSON.stringify({ email: "not-an-email" }),
+    }),
+  );
+  assert.equal(bad.status, 400);
+  assert.deepEqual(await bad.json(), { error: SHEET_NEED });
+
+  const broken = await POST(
+    new Request("http://localhost/api/next-sheet", {
+      method: "POST",
+      body: "{",
+    }),
+  );
+  assert.equal(broken.status, 400);
+
+  const good = await POST(
+    new Request("http://localhost/api/next-sheet", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email: "  parent@example.com  " }),
+    }),
+  );
+  assert.equal(good.status, 200);
+  const body = await good.json();
+  assert.deepEqual(body, { ok: true });
+  assert.equal(JSON.stringify(body).includes("parent@example.com"), false);
+
+  const route = source("app/api/next-sheet/route.ts");
+  assert.equal(/resend|writeFile|console\.|readFile|fetch\(/i.test(route), false);
+
+  const form = source("components/saturday-sheet-form.tsx");
+  assert.match(form, /\{SHEET_LINE\}/);
+  assert.match(form, /<label[\s\S]*htmlFor=\{emailId\}[\s\S]*Grown-up email[\s\S]*<\/label>/);
+  assert.match(form, /setError\(SHEET_NEED\)/);
+  const alert = form.match(/<p[^>]*role="alert"[^>]*>/);
+  assert.ok(alert, "error is in an alert");
+  assert.equal(alert[0].includes("sr-only"), false);
+  assert.equal(alert[0].includes("text-ink"), true);
+  assert.match(form, /Got it\./);
+  assert.match(form, /role="status"/);
+  assert.equal(form.includes("outline-none"), false);
+  assert.equal(form.includes("text-white"), false);
+  assert.equal(form.includes("bg-raspberry"), false);
+  assert.equal(form.includes("#e85d75"), false);
+  assert.match(form, /text-ink/);
+  assert.match(form, /bg-lemonade/);
+  assert.match(form, /min-w-0/);
+  assert.match(form, /w-full/);
+  assert.equal(form.includes("sm:flex-row"), false);
+  assert.match(form, /type="email"/);
+  assert.match(form, /type="submit"/);
 });

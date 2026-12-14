@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { SaturdaySheetForm } from "@/components/saturday-sheet-form";
 import { SiteChrome } from "@/components/site-chrome";
-import { Rascal } from "@/lib/rascal";
 import {
   FACE_LINE,
   FIRST_APP,
@@ -15,6 +15,8 @@ import {
   PROMO,
 } from "@/lib/brand";
 import { publicPageMetadata } from "@/lib/page-share";
+import { Rascal } from "@/lib/rascal";
+import { emailFormPublic } from "@/lib/saturday-sheet";
 
 export const metadata: Metadata = publicPageMetadata({
   path: "/about",
@@ -49,6 +51,7 @@ export default function AboutPage() {
             <Link href="/kits/lemonade" className="font-extrabold underline">
               This Saturday →
             </Link>
+            {emailFormPublic(process.env.EMAIL_FORM_PUBLIC) ? <SaturdaySheetForm /> : null}
           </div>
         </section>
 
