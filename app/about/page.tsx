@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { SaturdaySheetForm } from "@/components/saturday-sheet-form";
 import { SiteChrome } from "@/components/site-chrome";
-import { Rascal } from "@/lib/rascal";
 import {
   FACE_LINE,
   FIRST_APP,
@@ -10,18 +10,19 @@ import {
   LEGAL,
   LEGAL_LINE,
   LEGAL_RULES,
-  MASTER,
-  OPEN_WITH_SATURDAY,
   PARENT_MOUTH,
   PARENT_OWNED,
   PROMO,
 } from "@/lib/brand";
 import { publicPageMetadata } from "@/lib/page-share";
+import { Rascal } from "@/lib/rascal";
+import { emailFormPublic } from "@/lib/saturday-sheet";
 
 export const metadata: Metadata = publicPageMetadata({
   path: "/about",
-  title: "About",
-  description: MASTER,
+  title: "Who makes it",
+  description:
+    "Wild Kit Co. is a small studio. One Saturday job. Kids invent the stand. Grown-ups make it real.",
 });
 
 export default function AboutPage() {
@@ -32,7 +33,7 @@ export default function AboutPage() {
           <div className="mx-auto w-full max-w-3xl px-4 py-12 md:py-16">
             <p className="text-sm font-extrabold tracking-wide uppercase">{FACE_LINE}</p>
             <h1 className="font-display mt-2 text-[clamp(2.4rem,8vw,4.4rem)] leading-[0.92]">
-              {OPEN_WITH_SATURDAY}
+              Wild Kit is the studio behind Saturday.
             </h1>
             <p className="mt-4 text-lg font-semibold">{PARENT_MOUTH[0]}</p>
             <p className="mt-3 text-lg font-semibold">{IF_HE_ASKS}</p>
@@ -50,6 +51,7 @@ export default function AboutPage() {
             <Link href="/kits/lemonade" className="font-extrabold underline">
               This Saturday →
             </Link>
+            {emailFormPublic(process.env.EMAIL_FORM_PUBLIC) ? <SaturdaySheetForm /> : null}
           </div>
         </section>
 
