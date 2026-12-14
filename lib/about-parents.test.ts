@@ -76,6 +76,8 @@ test("about and parents have different headlines, titles, and descriptions", () 
   assert.notEqual(aboutH1, parentsH1);
   assert.notEqual(aboutH1, OPEN_WITH_SATURDAY);
   assert.notEqual(parentsH1, OPEN_WITH_SATURDAY);
+  assert.equal(source("app/about/page.tsx").includes("OPEN_WITH_SATURDAY"), false);
+  assert.equal(source("app/parents/page.tsx").includes("OPEN_WITH_SATURDAY"), false);
 
   assert.equal(aboutTitle, ABOUT_TITLE);
   assert.equal(parentsTitle, PARENTS_TITLE);
