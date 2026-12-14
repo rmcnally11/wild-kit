@@ -10,6 +10,7 @@ import { PrintBrief } from "@/components/print-brief";
 import { PrintComeAgainStubs } from "@/components/print-come-again-stubs";
 import { PrintCoolerLabels } from "@/components/print-cooler-labels";
 import { PrintCupTally } from "@/components/print-cup-tally";
+import { PrintHotCocoaMenu } from "@/components/print-hot-cocoa-menu";
 import { PrintOpenSign } from "@/components/print-open-sign";
 import { PrintPricesMenuCard } from "@/components/print-prices-menu-card";
 import { PrintSoldOutSign } from "@/components/print-sold-out-sign";
@@ -291,6 +292,24 @@ export default async function KitPage({ params }: Props) {
                 </div>
                 <div className="mt-4">
                   <PrintSoldOutSign />
+                </div>
+              </div>
+              <div className="mt-8">
+                <p className="text-sm font-extrabold uppercase">Hot cocoa menu</p>
+                <p className="mt-1 font-semibold">
+                  {"One letter sheet. Write today's prices. Tape it to the table when the weather turns cold."}
+                </p>
+                <div className="mt-3 sm:max-w-sm">
+                  <Image
+                    src="/print/hot-cocoa-menu-letter.png"
+                    alt="Hot cocoa menu. Hot cocoa. Warm cups, driveway side. Lines for cocoa, a big cup, marshmallows, and whipped cream."
+                    width={1224}
+                    height={1584}
+                    className="h-auto w-full rounded-2xl ring-1 ring-ink/10"
+                  />
+                </div>
+                <div className="mt-4">
+                  <PrintHotCocoaMenu />
                 </div>
               </div>
             </div>
