@@ -2,6 +2,8 @@ import { isEmail } from "@/lib/email";
 
 export const SHEET_LINE = "Get next Saturday's sheet first.";
 export const SHEET_NEED = "Need a grown-up email.";
+export const SHEET_BUTTON = "Count me in";
+export const SHEET_OK = "Thanks. This isn't switched on yet.";
 
 /** The form renders only when this is the string "true". Unset stays off. */
 export function emailFormPublic(flag: string | undefined) {

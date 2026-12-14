@@ -129,10 +129,14 @@ test("the saturday sheet form stays off unless EMAIL_FORM_PUBLIC is true", async
 });
 
 test("a bad email is rejected out loud and a good one is accepted", async () => {
-  const { SHEET_LINE, SHEET_NEED, sheetReply } = await import("./saturday-sheet.ts");
+  const { SHEET_BUTTON, SHEET_LINE, SHEET_NEED, SHEET_OK, sheetReply } = await import(
+    "./saturday-sheet.ts",
+  );
   const { POST } = await import("../app/api/next-sheet/route.ts");
   assert.equal(SHEET_LINE, "Get next Saturday's sheet first.");
   assert.equal(SHEET_NEED, "Need a grown-up email.");
+  assert.equal(SHEET_BUTTON, "Count me in");
+  assert.equal(SHEET_OK, "Thanks. This isn't switched on yet.");
 
   const local = sheetReply("not-an-email");
   assert.equal(local.status, 400);
@@ -173,13 +177,18 @@ test("a bad email is rejected out loud and a good one is accepted", async () => 
 
   const form = source("components/saturday-sheet-form.tsx");
   assert.match(form, /\{SHEET_LINE\}/);
+  assert.match(form, /: SHEET_BUTTON\}/);
+  assert.match(form, /ok \? SHEET_OK/);
+  assert.equal(form.includes("Email me"), false);
+  assert.equal(form.includes("Got it."), false);
+  assert.match(form, /error \? "ring-ink" : "ring-border"/);
+  assert.equal(form.includes("ring-coral"), false);
   assert.match(form, /<label[\s\S]*htmlFor=\{emailId\}[\s\S]*Grown-up email[\s\S]*<\/label>/);
   assert.match(form, /setError\(SHEET_NEED\)/);
   const alert = form.match(/<p[^>]*role="alert"[^>]*>/);
   assert.ok(alert, "error is in an alert");
   assert.equal(alert[0].includes("sr-only"), false);
   assert.equal(alert[0].includes("text-ink"), true);
-  assert.match(form, /Got it\./);
   assert.match(form, /role="status"/);
   assert.equal(form.includes("outline-none"), false);
   assert.equal(form.includes("text-white"), false);

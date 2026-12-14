@@ -2,7 +2,7 @@
 
 import { useId, useState, type FormEvent } from "react";
 
-import { SHEET_LINE, SHEET_NEED, sheetReply } from "@/lib/saturday-sheet";
+import { SHEET_BUTTON, SHEET_LINE, SHEET_NEED, SHEET_OK, sheetReply } from "@/lib/saturday-sheet";
 
 export function SaturdaySheetForm() {
   const emailId = useId();
@@ -71,14 +71,14 @@ export function SaturdaySheetForm() {
           }}
           aria-invalid={error ? true : undefined}
           aria-describedby={error ? errorId : undefined}
-          className={`h-12 w-full min-w-0 rounded-2xl bg-cream px-4 font-semibold text-ink ring-1 ${error ? "ring-coral" : "ring-border"}`}
+          className={`h-12 w-full min-w-0 rounded-2xl bg-cream px-4 font-semibold text-ink ring-1 ${error ? "ring-ink" : "ring-border"}`}
         />
         <button
           type="submit"
           disabled={sending}
           className="tap inline-flex h-12 w-full items-center justify-center rounded-2xl bg-lemonade px-6 text-lg font-extrabold text-ink"
         >
-          {sending ? "One moment…" : "Email me the sheet"}
+          {sending ? "One moment…" : SHEET_BUTTON}
         </button>
       </div>
       {error ? (
@@ -87,7 +87,7 @@ export function SaturdaySheetForm() {
         </p>
       ) : null}
       <p role="status" aria-live="polite" className={ok ? "mt-3 font-extrabold text-ink" : "sr-only"}>
-        {ok ? "Got it." : ""}
+        {ok ? SHEET_OK : ""}
       </p>
     </form>
   );
