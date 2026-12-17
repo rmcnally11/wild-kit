@@ -228,3 +228,15 @@ Cream is `1 .964706 .909804`. A search for `.909804` also hits the cream blue ch
 `ignoreCommand` in `vercel.json` looks at `HEAD^..HEAD`, not the whole branch. A tip commit that is only markdown exits 0 and the preview is canceled, even when earlier commits in that push change the app. Both projects did that on the first hot cocoa push. The next commit has to touch a file that is not markdown.
 
 A new commit gets a new deployment host. Mint the share link on the host you sweep.
+
+## 2026-12-17 — Next 16.5.1 is inside the December advisories
+
+Next.js 16.5.2 (2026-12-15) is the security release. On the 16 line the high advisories cover >= 16.0.0 and <= 16.5.1: GHSA-4f2j-f7g9-g3gf, GHSA-rq6j-fh97-5944, GHSA-88fg-wmqf-r2vf, GHSA-8887-pcm3-cj28, and GHSA-7v27-pfr2-q832. The patched version named on those advisories is 16.5.2. 16.5.3, published 2026-12-17, is the latest patch on that line. The commits after 16.5.2 on the active LTS branch are deploy-test, docs, and `@next/mcp` publish fixes.
+
+The pin in `package.json` is exact. `npm audit fix` will not move it. `eslint-config-next` does not peer-depend on `next`, so both pins move together. `@next/env`, `@next/eslint-plugin-next`, and the `@next/swc-*` packages move with them. After 16.5.3, `npm audit` no longer lists `next`. What remains is cross-spawn, minimatch, semver, and typescript-eslint. Do not `--force` those.
+
+`npm install` rewrites the lockfile and drops every `libc` field, including sharp, Tailwind Oxide, lightningcss, and the swc binaries. The published 16.5.3 `@next/swc-linux-*` packages still declare `libc`. Put those fields back. The committed diff is the 16.5.1 pins, resolved URLs, and integrity hashes. The React peer range `^16.5.1` stays. That string is not Next.
+
+`JOB_TWO_PUBLIC` and `STAND_PACK_PUBLIC` stay false. A build on 16.5.3 still emits only `/kits/lemonade`.
+
+`ignoreCommand` still looks at `HEAD^..HEAD`. A lesson-only tip commit cancels the preview. The bump commit has to be the tip, or the lesson has to ride in that same commit.
