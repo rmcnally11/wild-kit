@@ -93,6 +93,11 @@
   outline-offset: 3px;
 }
 
+/* Ink outline disappears on the ink waitlist card. Cream is the DESIGN.md field. */
+.focus-on-ink:focus-visible {
+  outline-color: var(--cream);
+}
+
 .tap {
   transition: transform 80ms ease;
 }

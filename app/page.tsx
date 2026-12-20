@@ -1,6 +1,7 @@
 import { existsSync } from "fs";
 import path from "path";
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 
 import { BakeSaleLink } from "@/components/bake-sale-link";
@@ -24,7 +25,7 @@ export default function BrandPage() {
 
   return (
     <SiteChrome overlay>
-      <main>
+      <main id="main">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: homeJsonLd() }} />
         <section className="bg-lemonade text-ink">
           <div className="mx-auto grid w-full max-w-6xl items-center gap-10 px-4 pt-20 pb-10 md:grid-cols-2 md:pt-24 md:pb-14">
@@ -56,10 +57,12 @@ export default function BrandPage() {
             <div className="relative mx-auto w-full max-w-md pb-16">
               {photo ? (
                 <figure>
-                  <img
+                  <Image
                     src="/saturday.jpg"
                     alt="A lemonade stand. Crooked poster. Pitcher on the table."
-                    className="w-full rounded-[1.6rem] ring-1 ring-ink/10"
+                    width={1200}
+                    height={900}
+                    className="h-auto w-full rounded-[1.6rem] ring-1 ring-ink/10"
                   />
                 </figure>
               ) : (

@@ -240,3 +240,19 @@ The pin in `package.json` is exact. `npm audit fix` will not move it. `eslint-co
 `JOB_TWO_PUBLIC` and `STAND_PACK_PUBLIC` stay false. A build on 16.5.3 still emits only `/kits/lemonade`.
 
 `ignoreCommand` still looks at `HEAD^..HEAD`. A lesson-only tip commit cancels the preview. The bump commit has to be the tip, or the lesson has to ride in that same commit.
+
+## 2026-12-20 — Audit fix drops libc, and print previews need sizes
+
+`npm audit fix` without `--force` cleared the nine advisories on this tree: `cross-spawn` 7.0.6 → 7.1.2, `minimatch` 11.0.9 → 11.0.19, `semver` 6.3.1 → 6.3.2, and `typescript-eslint` 8.72.1 → 8.76.0. `next` stayed 16.5.1 on that sweep because draft pull request #52 already bumped Next to 16.5.3. After #52 landed on `main`, this branch keeps 16.5.3 and does not bump Next again.
+
+The same `npm audit fix` dropped every `libc` field in `package-lock.json` (43 of them: sharp, `@next/swc-*`, Tailwind Oxide, lightningcss, `@unrs/resolver-binding-*`). Put those fields back from `HEAD` before committing, or the lockfile diff picks up platform packages that did not change.
+
+Letter-sheet previews after the arrow signs had `width` and `height` and no `sizes`. Next then served a 1x/2x set from the file width. The 1224 px sheets requested `w=1920`. `sizes="(min-width: 640px) 384px, calc(100vw - 3.5rem)"` matches `sm:max-w-sm`. A fresh `next start` then served those sheets at `w=384`.
+
+`id="lemonade-print"` is a suffix of `aria-labelledby="lemonade-print"`. A test that slices from `indexOf('id="lemonade-print"')` starts inside the `h2` and misses `<h2`. Slice from `aria-labelledby="lemonade-print"`.
+
+The lemonade search description is already 153 characters and still names nine prints. Adding `hot cocoa menu` to that sentence makes 169. Leave the snippet until someone decides the shorter list.
+
+A skip link at `top-4` sits on the 3.5rem header and covers the Wild Kit wordmark. `top-[4.5rem]` clears the header. Cream on cream needs `ring-1 ring-border`. The global focus rule is `2px` ink, offset `3px`. That ink outline disappears on the ink waitlist card, so `.focus-on-ink:focus-visible` sets `outline-color` to cream. Tailwind `focus-visible:outline-cream` loses to the unlayered `:focus-visible` rule.
+
+`JOB_TWO_PUBLIC` and `STAND_PACK_PUBLIC` stay false.

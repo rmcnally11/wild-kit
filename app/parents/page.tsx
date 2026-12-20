@@ -26,7 +26,7 @@ export const metadata: Metadata = publicPageMetadata({
 export default function ParentsPage() {
   return (
     <SiteChrome>
-      <main>
+      <main id="main">
         <section className="bg-sky text-ink">
           <div className="mx-auto w-full max-w-3xl px-4 py-10 md:py-14">
             <p className="text-sm font-extrabold tracking-wide uppercase">For parents</p>

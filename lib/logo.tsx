@@ -52,7 +52,7 @@ type SignProps = {
 };
 
 export const StandSign = forwardRef<SVGSVGElement, SignProps>(function StandSign(
-  { name, palette, badge, mascot, menu, corner, venmo, width = 320 },
+  { name, palette, badge, mascot, menu, corner, width = 320 },
   ref,
 ) {
   const uid = useId().replace(/:/g, "");

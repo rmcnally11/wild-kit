@@ -44,6 +44,7 @@ export function DrivewayPhoto({
         <Image
           source={{ uri: photo }}
           style={styles.shot}
+          alt="The stand on the driveway. No kid face."
           accessibilityLabel="The stand on the driveway. No kid face."
         />
       ) : null}
