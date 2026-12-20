@@ -37,6 +37,7 @@ test("letter sheet previews name their display size", () => {
     assert.equal(block.includes('sizes="(min-width: 640px) 384px, calc(100vw - 3.5rem)"'), true, src);
     assert.equal(readFileSync(`public${src}`).subarray(0, 8).toString("hex"), "89504e470d0a1a0a", src);
   }
+  assert.equal(PREVIEWS.length, 8);
 });
 
 test("print sheet titles are headings under Print", () => {

@@ -228,3 +228,17 @@ Cream is `1 .964706 .909804`. A search for `.909804` also hits the cream blue ch
 `ignoreCommand` in `vercel.json` looks at `HEAD^..HEAD`, not the whole branch. A tip commit that is only markdown exits 0 and the preview is canceled, even when earlier commits in that push change the app. Both projects did that on the first hot cocoa push. The next commit has to touch a file that is not markdown.
 
 A new commit gets a new deployment host. Mint the share link on the host you sweep.
+
+## 2026-12-20 — Audit fix drops libc, and print previews need sizes
+
+`npm audit fix` without `--force` cleared the nine advisories on this tree: `cross-spawn` 7.0.6 → 7.1.2, `minimatch` 11.0.9 → 11.0.19, `semver` 6.3.1 → 6.3.2, and `typescript-eslint` 8.72.1 → 8.76.0. `next` stayed 16.5.1. Draft pull request #52 already bumps Next to 16.5.3. Do not bump Next again while that draft is open.
+
+The same `npm audit fix` dropped every `libc` field in `package-lock.json` (43 of them: sharp, `@next/swc-*`, Tailwind Oxide, lightningcss, `@unrs/resolver-binding-*`). Put those fields back from `HEAD` before committing, or the lockfile diff picks up platform packages that did not change.
+
+Letter-sheet previews after the arrow signs had `width` and `height` and no `sizes`. Next then served a 1x/2x set from the file width. The 1224 px sheets requested `w=1920`. `sizes="(min-width: 640px) 384px, calc(100vw - 3.5rem)"` matches `sm:max-w-sm`. A fresh `next start` then served those sheets at `w=384`.
+
+`id="lemonade-print"` is a suffix of `aria-labelledby="lemonade-print"`. A test that slices from `indexOf('id="lemonade-print"')` starts inside the `h2` and misses `<h2`. Slice from `aria-labelledby="lemonade-print"`.
+
+The lemonade search description is already 153 characters and still names nine prints. Adding `hot cocoa menu` to that sentence makes 169. Leave the snippet until someone decides the shorter list.
+
+`JOB_TWO_PUBLIC` and `STAND_PACK_PUBLIC` stay false.
