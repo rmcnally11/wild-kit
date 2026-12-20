@@ -57,6 +57,22 @@ test("site chrome names the nav and skips to main", () => {
   assert.equal(chrome.includes('<nav aria-label="Site"'), true);
   assert.equal(chrome.includes('href="#main"'), true);
   assert.equal(chrome.includes("Skip to content"), true);
+  assert.equal(chrome.includes("focus:top-[4.5rem]"), true);
+  assert.equal(chrome.includes("focus:rounded-2xl"), true);
+  assert.equal(chrome.includes("focus:bg-cream"), true);
+  assert.equal(chrome.includes("focus:text-ink"), true);
+  assert.equal(chrome.includes("focus:ring-border"), true);
+  assert.equal(chrome.includes("focus-visible:outline-2"), true);
+  assert.equal(chrome.includes("focus-visible:outline-offset-[3px]"), true);
+  assert.equal(chrome.includes("focus-visible:outline-ink"), true);
+  const tellMe = readFileSync("components/tell-me.tsx", "utf8");
+  const css = readFileSync("app/globals.css", "utf8");
+  assert.equal(tellMe.includes("focus-on-ink"), true);
+  assert.equal(tellMe.includes("outline-none"), false);
+  assert.equal(css.includes("outline: 2px solid var(--ink)"), true);
+  assert.equal(css.includes("outline-offset: 3px"), true);
+  assert.equal(css.includes(".focus-on-ink:focus-visible"), true);
+  assert.equal(css.includes("outline-color: var(--cream)"), true);
   for (const file of [
     "app/page.tsx",
     "app/about/page.tsx",

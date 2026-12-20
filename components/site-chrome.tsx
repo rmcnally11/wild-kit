@@ -17,7 +17,7 @@ export function SiteChrome({
     <div className="relative min-h-dvh max-w-[100vw] overflow-x-clip bg-background">
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-2xl focus:bg-cream focus:px-4 focus:py-2 focus:font-extrabold focus:text-ink"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-[4.5rem] focus:z-50 focus:inline-flex focus:h-12 focus:items-center focus:rounded-2xl focus:bg-cream focus:px-6 focus:font-extrabold focus:text-ink focus:ring-1 focus:ring-border focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-ink"
       >
         Skip to content
       </a>

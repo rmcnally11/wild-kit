@@ -253,4 +253,6 @@ Letter-sheet previews after the arrow signs had `width` and `height` and no `siz
 
 The lemonade search description is already 153 characters and still names nine prints. Adding `hot cocoa menu` to that sentence makes 169. Leave the snippet until someone decides the shorter list.
 
+A skip link at `top-4` sits on the 3.5rem header and covers the Wild Kit wordmark. `top-[4.5rem]` clears the header. Cream on cream needs `ring-1 ring-border`. The global focus rule is `2px` ink, offset `3px`. That ink outline disappears on the ink waitlist card, so `.focus-on-ink:focus-visible` sets `outline-color` to cream. Tailwind `focus-visible:outline-cream` loses to the unlayered `:focus-visible` rule.
+
 `JOB_TWO_PUBLIC` and `STAND_PACK_PUBLIC` stay false.
