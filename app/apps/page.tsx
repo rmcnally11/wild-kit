@@ -27,7 +27,7 @@ export const metadata: Metadata = publicPageMetadata({
 export default function AppsPage() {
   return (
     <SiteChrome>
-      <main className="bg-cream">
+      <main id="main" className="bg-cream">
         <section className="bg-lemonade text-ink">
           <div className="mx-auto w-full max-w-3xl px-4 py-12 md:py-16">
             <p className="text-sm font-extrabold tracking-wide uppercase">First listing</p>

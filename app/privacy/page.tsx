@@ -14,7 +14,7 @@ export const metadata: Metadata = publicPageMetadata({
 export default function PrivacyPage() {
   return (
     <SiteChrome>
-      <main>
+      <main id="main">
       <div className="grid h-2 grid-cols-5">
         <span className="bg-lemonade" />
         <span className="bg-raspberry" />

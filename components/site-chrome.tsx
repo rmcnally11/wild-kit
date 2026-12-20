@@ -14,7 +14,13 @@ export function SiteChrome({
   overlay?: boolean;
 }) {
   return (
-    <div className="min-h-dvh max-w-[100vw] overflow-x-clip bg-background">
+    <div className="relative min-h-dvh max-w-[100vw] overflow-x-clip bg-background">
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-2xl focus:bg-cream focus:px-4 focus:py-2 focus:font-extrabold focus:text-ink"
+      >
+        Skip to content
+      </a>
       <header
         className={cn(
           "no-print z-30 h-14 w-full",
@@ -28,7 +34,7 @@ export function SiteChrome({
             <RascalBadge size={36} />
             <span className="font-display truncate text-xl leading-none">Wild Kit</span>
           </Link>
-          <nav className="flex shrink-0 items-center gap-1 text-sm font-extrabold sm:gap-2">
+          <nav aria-label="Site" className="flex shrink-0 items-center gap-1 text-sm font-extrabold sm:gap-2">
             <Link href="/kits/lemonade" className="rounded-full px-3 py-2 hover:bg-white/40">
               This Saturday
             </Link>

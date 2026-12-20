@@ -68,7 +68,7 @@ export default async function KitPage({ params }: Props) {
 
   return (
     <SiteChrome>
-      <main className="bg-cream">
+      <main id="main" className="bg-cream">
         {kit.id === "lemonade" ? (
           <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: lemonadeJsonLd() }} />
         ) : null}
@@ -169,7 +169,7 @@ export default async function KitPage({ params }: Props) {
                 </div>
               </div>
               <div className="mt-8">
-                <p className="text-sm font-extrabold uppercase">Stand map</p>
+                <h3 className="font-sans text-sm font-extrabold uppercase">Stand map</h3>
                 <p className="mt-1 font-semibold">
                   One letter sheet. A star for the stand. Blanks for the landmarks. Tape on the dashed line.
                 </p>
@@ -179,6 +179,7 @@ export default async function KitPage({ params }: Props) {
                     alt="Saturday stand map. A star marks our stand. Blanks for near the big tree and by the stop sign."
                     width={700}
                     height={906}
+                    sizes="(min-width: 640px) 384px, calc(100vw - 3.5rem)"
                     className="h-auto w-full rounded-2xl ring-1 ring-ink/10"
                   />
                 </div>
@@ -187,7 +188,7 @@ export default async function KitPage({ params }: Props) {
                 </div>
               </div>
               <div className="mt-8">
-                <p className="text-sm font-extrabold uppercase">Cup tally</p>
+                <h3 className="font-sans text-sm font-extrabold uppercase">Cup tally</h3>
                 <p className="mt-1 font-semibold">
                   One letter sheet. Color one lemon for each cup. Write the total in the box.
                 </p>
@@ -197,6 +198,7 @@ export default async function KitPage({ params }: Props) {
                     alt="Count your cups. Lemon outlines to color, one for each cup sold, and a box for the total."
                     width={700}
                     height={906}
+                    sizes="(min-width: 640px) 384px, calc(100vw - 3.5rem)"
                     className="h-auto w-full rounded-2xl ring-1 ring-ink/10"
                   />
                 </div>
@@ -205,7 +207,7 @@ export default async function KitPage({ params }: Props) {
                 </div>
               </div>
               <div className="mt-8">
-                <p className="text-sm font-extrabold uppercase">Come-again stubs</p>
+                <h3 className="font-sans text-sm font-extrabold uppercase">Come-again stubs</h3>
                 <p className="mt-1 font-semibold">
                   One letter sheet. Cut on the dashed lines. Hand one stub with each cup.
                 </p>
@@ -215,6 +217,7 @@ export default async function KitPage({ params }: Props) {
                     alt="Come-again stubs. Thanks for stopping. A line for the next stand. Cut on the dashed line."
                     width={612}
                     height={792}
+                    sizes="(min-width: 640px) 384px, calc(100vw - 3.5rem)"
                     className="h-auto w-full rounded-2xl ring-1 ring-ink/10"
                   />
                 </div>
@@ -223,7 +226,7 @@ export default async function KitPage({ params }: Props) {
                 </div>
               </div>
               <div className="mt-8">
-                <p className="text-sm font-extrabold uppercase">Cooler labels</p>
+                <h3 className="font-sans text-sm font-extrabold uppercase">Cooler labels</h3>
                 <p className="mt-1 font-semibold">
                   One letter sheet. Cut on the dashed lines. Tape one on the pitcher or cooler.
                 </p>
@@ -233,6 +236,7 @@ export default async function KitPage({ params }: Props) {
                     alt="Cooler labels. Still ice cold. Fresh squeezed this morning. Rascal checked. Cut on the dashed line."
                     width={1224}
                     height={1584}
+                    sizes="(min-width: 640px) 384px, calc(100vw - 3.5rem)"
                     className="h-auto w-full rounded-2xl ring-1 ring-ink/10"
                   />
                 </div>
@@ -241,7 +245,7 @@ export default async function KitPage({ params }: Props) {
                 </div>
               </div>
               <div className="mt-8">
-                <p className="text-sm font-extrabold uppercase">Menu card</p>
+                <h3 className="font-sans text-sm font-extrabold uppercase">Menu card</h3>
                 <p className="mt-1 font-semibold">
                   {"One letter sheet. Write today's prices, set the card on the table."}
                 </p>
@@ -251,6 +255,7 @@ export default async function KitPage({ params }: Props) {
                     alt="Today's prices. Cup, big cup, and pitcher, with a blank for each price. Rascal says ask about refills."
                     width={1224}
                     height={1584}
+                    sizes="(min-width: 640px) 384px, calc(100vw - 3.5rem)"
                     className="h-auto w-full rounded-2xl ring-1 ring-ink/10"
                   />
                 </div>
@@ -259,7 +264,7 @@ export default async function KitPage({ params }: Props) {
                 </div>
               </div>
               <div className="mt-8">
-                <p className="text-sm font-extrabold uppercase">Tip jar label</p>
+                <h3 className="font-sans text-sm font-extrabold uppercase">Tip jar label</h3>
                 <p className="mt-1 font-semibold">
                   One letter sheet, two labels. Tape one around a clean jar.
                 </p>
@@ -269,6 +274,7 @@ export default async function KitPage({ params }: Props) {
                     alt="Tip jar labels. Tips. Thank you. Every coin goes in the jar. Rascal says say thanks out loud. Cut on the dashed line."
                     width={1224}
                     height={1584}
+                    sizes="(min-width: 640px) 384px, calc(100vw - 3.5rem)"
                     className="h-auto w-full rounded-2xl ring-1 ring-ink/10"
                   />
                 </div>
@@ -277,7 +283,7 @@ export default async function KitPage({ params }: Props) {
                 </div>
               </div>
               <div className="mt-8">
-                <p className="text-sm font-extrabold uppercase">Sold out sign</p>
+                <h3 className="font-sans text-sm font-extrabold uppercase">Sold out sign</h3>
                 <p className="mt-1 font-semibold">
                   One letter sheet. Tape it to the table or front door when the pitcher runs dry.
                 </p>
@@ -287,6 +293,7 @@ export default async function KitPage({ params }: Props) {
                     alt="Sold out sign. Sold out. We squeezed the last drop today. Back next Saturday, with lines for the next day and time."
                     width={1224}
                     height={1584}
+                    sizes="(min-width: 640px) 384px, calc(100vw - 3.5rem)"
                     className="h-auto w-full rounded-2xl ring-1 ring-ink/10"
                   />
                 </div>
@@ -295,7 +302,7 @@ export default async function KitPage({ params }: Props) {
                 </div>
               </div>
               <div className="mt-8">
-                <p className="text-sm font-extrabold uppercase">Hot cocoa menu</p>
+                <h3 className="font-sans text-sm font-extrabold uppercase">Hot cocoa menu</h3>
                 <p className="mt-1 font-semibold">
                   {"One letter sheet. Write today's prices. Tape it to the table when the weather turns cold."}
                 </p>
@@ -305,6 +312,7 @@ export default async function KitPage({ params }: Props) {
                     alt="Hot cocoa menu. Hot cocoa. Warm cups, driveway side. Lines for cocoa, a big cup, marshmallows, and whipped cream."
                     width={1224}
                     height={1584}
+                    sizes="(min-width: 640px) 384px, calc(100vw - 3.5rem)"
                     className="h-auto w-full rounded-2xl ring-1 ring-ink/10"
                   />
                 </div>

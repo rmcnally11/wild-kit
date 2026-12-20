@@ -64,7 +64,7 @@ export function TellMe({ ink = false }: { ink?: boolean }) {
             value={email}
             onChange={(event) => setEmail(event.target.value)}
             placeholder="Grown-up email"
-            className="h-12 w-full rounded-2xl bg-cream px-4 font-semibold text-ink outline-none ring-1 ring-border"
+            className="h-12 w-full rounded-2xl bg-cream px-4 font-semibold text-ink ring-1 ring-border"
           />
           <button
             type="submit"

@@ -27,7 +27,7 @@ export const metadata: Metadata = publicPageMetadata({
 export default function AboutPage() {
   return (
     <SiteChrome>
-      <main>
+      <main id="main">
         <section className="bg-lemonade text-ink">
           <div className="mx-auto w-full max-w-3xl px-4 py-12 md:py-16">
             <p className="text-sm font-extrabold tracking-wide uppercase">{FACE_LINE}</p>

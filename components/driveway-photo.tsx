@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useRef, useState } from "react";
 
 import { Button } from "@/components/ui/button";
@@ -46,7 +47,14 @@ export function DrivewayPhoto({
 
       {photo ? (
         <figure className="mt-4 overflow-hidden rounded-[1.4rem] ring-1 ring-border">
-          <img src={photo} alt="The stand on the driveway. No kid face." className="w-full" />
+          <Image
+            src={photo}
+            alt="The stand on the driveway. No kid face."
+            width={1400}
+            height={1400}
+            unoptimized
+            className="h-auto w-full"
+          />
         </figure>
       ) : null}
 
@@ -56,6 +64,7 @@ export function DrivewayPhoto({
         accept="image/*"
         capture="environment"
         className="hidden"
+        aria-label="Driveway photo"
         onChange={(event) => {
           const file = event.target.files?.[0];
           event.target.value = "";
