@@ -1,17 +1,15 @@
 #!/usr/bin/env python3
-"""Letter sheet draft: a cup sleeve and flavor markers for Lemonade Stand by Wild Kit.
+"""Letter sheet: a cup sleeve and flavor markers for Lemonade Stand by Wild Kit.
 
-Sat Dec 26 kit (option B). Local draft only, not a repo file, not for deploy.
+Sat Dec 26 kit. One page, 612 x 792 pt. Cream field. Left: one cut-out cup
+sleeve, drawn as the true arc (annular sector) that wraps a standard 12 oz
+paper cup when printed at 100%. Right: title, cut steps, and six write-in
+flavor marker flags. Colors are the DESIGN.md tokens. Pattern follows
+scripts/build-hot-cocoa-menu.py.
 
-One page, 612 x 792 pt. Cream field. Left: one cut-out cup sleeve, drawn as
-the true arc (annular sector) that wraps a standard 12 oz paper cup when
-printed at 100%. Right: title, cut steps, and six write-in flavor marker
-flags. Colors are the DESIGN.md tokens. Pattern follows
-scripts/build-hot-cocoa-menu.py on rmcnally11/wild-kit main.
+Run from the repo root:
 
-Run from this folder:
-
-    python3 build-cup-sleeve-flavor-markers.py
+    python3 scripts/build-cup-sleeve-flavor-markers.py
 
 Needs reportlab, poppler-utils (pdftoppm), and Liberation Sans in
 /usr/share/fonts/truetype/liberation, same print fonts as the hot cocoa,
@@ -32,9 +30,9 @@ from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen import canvas
 
-ROOT = Path(__file__).resolve().parent
-OUT_PDF = ROOT / "cup-sleeve-flavor-markers-letter.pdf"
-OUT_PNG = ROOT / "cup-sleeve-flavor-markers-letter.png"
+ROOT = Path(__file__).resolve().parents[1]
+OUT_PDF = ROOT / "public" / "print" / "cup-sleeve-flavor-markers-letter.pdf"
+OUT_PNG = ROOT / "public" / "print" / "cup-sleeve-flavor-markers-letter.png"
 FONT_DIR = Path("/usr/share/fonts/truetype/liberation")
 
 MM = 72 / 25.4  # pt per mm
@@ -388,10 +386,11 @@ def render_png(pdf: Path, png: Path) -> None:
 
 def main() -> None:
     register_fonts()
+    OUT_PDF.parent.mkdir(parents=True, exist_ok=True)
     build_pdf(OUT_PDF)
     render_png(OUT_PDF, OUT_PNG)
-    print(f"wrote {OUT_PDF}")
-    print(f"wrote {OUT_PNG}")
+    print(f"wrote {OUT_PDF.relative_to(ROOT)}")
+    print(f"wrote {OUT_PNG.relative_to(ROOT)}")
 
 
 if __name__ == "__main__":
