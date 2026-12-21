@@ -257,6 +257,14 @@ A skip link at `top-4` sits on the 3.5rem header and covers the Wild Kit wordmar
 
 `JOB_TWO_PUBLIC` and `STAND_PACK_PUBLIC` stay false.
 
+## 2026-12-21 — About and Parents each need their own H1
+
+`/about` and `/parents` both rendered `OPEN_WITH_SATURDAY` as the H1. The titles were already different (`About` and `For Parents`), and the layout template still adds ` · Wild Kit` once. A segment title that already says Wild Kit becomes `Wild Kit · Wild Kit`. These pages use `Who makes it` and `For the grown-up`. The document titles are `Who makes it · Wild Kit` and `For the grown-up · Wild Kit`.
+
+Keep `<main id="main">` on both pages. That id is the skip-link target from #54. The Saturday sheet form stays off this change. `/about` has no form.
+
+`JOB_TWO_PUBLIC` and `STAND_PACK_PUBLIC` stay false.
+
 ## 2026-12-21 — Cup sleeve sheet writes to public/print, and preview /pack stays 200
 
 The seed generator wrote the Letter PDF next to itself. `ROOT` is `parents[1]`, the same as `scripts/build-hot-cocoa-menu.py`, and the files land in `public/print/cup-sleeve-flavor-markers-letter.pdf` and `.png`. Drawing stayed as seeded. `pdffonts` lists only embedded Liberation Sans and Liberation Sans Bold. The MediaBox is `[ 0 0 612 792 ]`. Two runs with `invariant=1` wrote the same PDF bytes.
