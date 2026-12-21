@@ -103,6 +103,7 @@ test("a bad email is rejected out loud and a good one is accepted", async () => 
   const route = source("app/api/next-sheet/route.ts");
   assert.equal(/resend|writeFile|console\.|readFile|fetch\(/i.test(route), false);
   assert.equal(route.includes("/api/waitlist"), false);
+  assert.equal(route.includes("waitlist"), false);
   assert.equal(source("components/saturday-sheet-form.tsx").includes("/api/waitlist"), false);
   assert.equal(source("lib/saturday-sheet.ts").includes("/api/waitlist"), false);
 
