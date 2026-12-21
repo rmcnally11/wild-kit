@@ -155,6 +155,8 @@ test("the cup sleeve button follows the hot cocoa menu, and the poster line stay
   const cocoaBlock = kit.slice(sold, cocoa);
   assert.equal(cocoaBlock.includes(">Hot cocoa menu<"), true);
   assert.equal(cocoaBlock.includes('src="/print/hot-cocoa-menu-letter.png"'), true);
+  assert.equal(kit.includes("<PrintHotCocoaMenu />"), true);
+  assert.equal(cocoaButton.includes("Print the hot cocoa menu"), true);
   const block = kit.slice(cocoa, sleeve);
   assert.equal(block.includes('className="mt-8"'), true);
   assert.equal(block.includes(">Cup sleeve and flavor markers<"), true);

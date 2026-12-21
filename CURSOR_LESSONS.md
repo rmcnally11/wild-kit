@@ -256,3 +256,17 @@ The lemonade search description is already 153 characters and still names nine p
 A skip link at `top-4` sits on the 3.5rem header and covers the Wild Kit wordmark. `top-[4.5rem]` clears the header. Cream on cream needs `ring-1 ring-border`. The global focus rule is `2px` ink, offset `3px`. That ink outline disappears on the ink waitlist card, so `.focus-on-ink:focus-visible` sets `outline-color` to cream. Tailwind `focus-visible:outline-cream` loses to the unlayered `:focus-visible` rule.
 
 `JOB_TWO_PUBLIC` and `STAND_PACK_PUBLIC` stay false.
+
+## 2026-12-21 — Cup sleeve sheet writes to public/print, and preview /pack stays 200
+
+The seed generator wrote the Letter PDF next to itself. `ROOT` is `parents[1]`, the same as `scripts/build-hot-cocoa-menu.py`, and the files land in `public/print/cup-sleeve-flavor-markers-letter.pdf` and `.png`. Drawing stayed as seeded. `pdffonts` lists only embedded Liberation Sans and Liberation Sans Bold. The MediaBox is `[ 0 0 612 792 ]`. Two runs with `invariant=1` wrote the same PDF bytes.
+
+The words are in the ASCII85 + Flate content stream. `/Length` is the last key, so the hot-cocoa walker finds them. Two Flate-only streams are font maps. Skip a stream unless the dictionary says `ASCII85Decode`. The footer middle dot is not a latin1 `·` after inflate. Search `Lemonade Stand by Wild Kit` and `getwildkit.com` separately. Dashed cuts use `[3.5 2.5] 0 d` seven times: the sleeve outline, the seam, and six flags. This sheet has digits in the steps, `12 oz`, and `100%`. The hot cocoa no-digit check does not apply. `Flavor:` appears six times. The write-in lines stay blank.
+
+The lemonade search description still names nine prints. Leave the snippet. `print-preview.test.ts` now lists nine letter previews, including the cup sleeve PNG.
+
+`standPackServed` is true unless `VERCEL_ENV` is `production`. A local `next start` and a Vercel preview both return `/pack` 200. Production stays 404 while `STAND_PACK_PUBLIC` is false. Do not change `standPackServed` to make the preview 404.
+
+`ignoreCommand` still looks at `HEAD^..HEAD`. The lesson rides with the test commit.
+
+A new commit gets a new deployment host. Mint the share link on the host you sweep.
