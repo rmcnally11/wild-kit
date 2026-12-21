@@ -256,3 +256,11 @@ The lemonade search description is already 153 characters and still names nine p
 A skip link at `top-4` sits on the 3.5rem header and covers the Wild Kit wordmark. `top-[4.5rem]` clears the header. Cream on cream needs `ring-1 ring-border`. The global focus rule is `2px` ink, offset `3px`. That ink outline disappears on the ink waitlist card, so `.focus-on-ink:focus-visible` sets `outline-color` to cream. Tailwind `focus-visible:outline-cream` loses to the unlayered `:focus-visible` rule.
 
 `JOB_TWO_PUBLIC` and `STAND_PACK_PUBLIC` stay false.
+
+## 2026-12-21 — About and Parents each need their own H1
+
+`/about` and `/parents` both rendered `OPEN_WITH_SATURDAY` as the H1. The titles were already different (`About` and `For Parents`), and the layout template still adds ` · Wild Kit` once. A segment title that already says Wild Kit becomes `Wild Kit · Wild Kit`. These pages use `Who makes it` and `For the grown-up`. The document titles are `Who makes it · Wild Kit` and `For the grown-up · Wild Kit`.
+
+Keep `<main id="main">` on both pages. That id is the skip-link target from #54. The Saturday sheet form stays off this change. `/about` has no form.
+
+`JOB_TWO_PUBLIC` and `STAND_PACK_PUBLIC` stay false.
