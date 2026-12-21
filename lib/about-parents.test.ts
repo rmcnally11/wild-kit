@@ -56,6 +56,8 @@ test("about and parents have different headlines and titles", () => {
   assert.equal(renderedTitle(aboutTitle), "Who makes it · Wild Kit");
   assert.equal(renderedTitle(parentsTitle), "For the grown-up · Wild Kit");
   assert.notEqual(renderedTitle(aboutTitle), renderedTitle(parentsTitle));
+  assert.equal(aboutTitle.includes("Wild Kit"), false);
+  assert.equal(parentsTitle.includes("Wild Kit"), false);
 });
 
 test("about and parents keep the skip-link target", () => {
