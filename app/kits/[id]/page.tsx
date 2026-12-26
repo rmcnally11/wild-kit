@@ -9,6 +9,7 @@ import { PrintArrowSigns } from "@/components/print-arrow-signs";
 import { PrintBrief } from "@/components/print-brief";
 import { PrintComeAgainStubs } from "@/components/print-come-again-stubs";
 import { PrintCoolerLabels } from "@/components/print-cooler-labels";
+import { PrintCupSleeveFlavorMarkers } from "@/components/print-cup-sleeve-flavor-markers";
 import { PrintCupTally } from "@/components/print-cup-tally";
 import { PrintHotCocoaMenu } from "@/components/print-hot-cocoa-menu";
 import { PrintOpenSign } from "@/components/print-open-sign";
@@ -318,6 +319,25 @@ export default async function KitPage({ params }: Props) {
                 </div>
                 <div className="mt-4">
                   <PrintHotCocoaMenu />
+                </div>
+              </div>
+              <div className="mt-8">
+                <h3 className="font-sans text-sm font-extrabold uppercase">Cup sleeve and flavor markers</h3>
+                <p className="mt-1 font-semibold">
+                  Saturday Dec 26. One letter sheet. Cut the sleeve and the flags. Write a flavor on each flag.
+                </p>
+                <div className="mt-3 sm:max-w-sm">
+                  <Image
+                    src="/print/cup-sleeve-flavor-markers-letter.png"
+                    alt="Cup sleeve and flavor markers. A cut-out sleeve for a 12 oz cup, and six flags with a blank for each flavor."
+                    width={1224}
+                    height={1584}
+                    sizes="(min-width: 640px) 384px, calc(100vw - 3.5rem)"
+                    className="h-auto w-full rounded-2xl ring-1 ring-ink/10"
+                  />
+                </div>
+                <div className="mt-4">
+                  <PrintCupSleeveFlavorMarkers />
                 </div>
               </div>
             </div>
