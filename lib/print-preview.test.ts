@@ -82,6 +82,9 @@ test("site chrome names the nav and skips to main", () => {
     "app/kits/[id]/page.tsx",
     "app/pack/page.tsx",
     "app/pack/thanks/page.tsx",
+    "app/pay/page.tsx",
+    "app/pay/thanks/page.tsx",
+    "app/saturday/page.tsx",
   ]) {
     const source = readFileSync(file, "utf8");
     assert.equal(source.includes('id="main"'), true, file);
