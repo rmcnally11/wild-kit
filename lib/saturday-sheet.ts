@@ -3,7 +3,7 @@ import { isEmail } from "@/lib/email";
 export const SHEET_LINE = "Get next Saturday's sheet first.";
 export const SHEET_NEED = "Need a grown-up email.";
 export const SHEET_BUTTON = "Count me in";
-export const SHEET_OK = "You're in. The next Saturday sheet will come by email.";
+export const SHEET_OK = "You're on the list for the next Saturday sheet.";
 export const SHEET_TRAP = "website";
 export const SHEET_TRAP_BAD = "Could not save that email.";
 export const SHEET_MISSING = "The Saturday sheet list is not wired yet.";

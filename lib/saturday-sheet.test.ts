@@ -106,7 +106,9 @@ test("a bad email is rejected out loud and a good one is accepted", async () => 
   assert.equal(SHEET_LINE, "Get next Saturday's sheet first.");
   assert.equal(SHEET_NEED, "Need a grown-up email.");
   assert.equal(SHEET_BUTTON, "Count me in");
-  assert.equal(SHEET_OK, "You're in. The next Saturday sheet will come by email.");
+  assert.equal(SHEET_OK, "You're on the list for the next Saturday sheet.");
+  assert.equal(SHEET_OK.toLowerCase().includes("email"), false);
+  assert.equal(SHEET_OK.toLowerCase().includes("come by"), false);
   assert.equal(SHEET_OK.toLowerCase().includes("switched on"), false);
   assert.equal(SHEET_OK.toLowerCase().includes("not switched"), false);
 
