@@ -67,10 +67,9 @@ test("about and parents keep the skip-link target", () => {
 
 test("about shows the sheet form only behind EMAIL_FORM_PUBLIC", () => {
   const about = source("app/about/page.tsx");
-  assert.match(
-    about,
-    /\{emailFormPublic\(process\.env\.EMAIL_FORM_PUBLIC\) \? <SaturdaySheetForm \/> : null\}/,
-  );
+  assert.match(about, /emailFormPublic\(process\.env\.EMAIL_FORM_PUBLIC\)/);
+  assert.match(about, /\{showSheetForm \? <SaturdaySheetForm sheet=\{sheet\} \/> : null\}/);
+  assert.equal(about.includes("await import("), false);
   assert.equal(about.includes("<form"), false);
   assert.equal(source("app/parents/page.tsx").includes("SaturdaySheetForm"), false);
 });
