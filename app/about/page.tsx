@@ -25,7 +25,14 @@ export const metadata: Metadata = publicPageMetadata({
   description: MASTER,
 });
 
-export default function AboutPage() {
+export default async function AboutPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ sheet?: string }>;
+}) {
+  const showSheetForm = emailFormPublic(process.env.EMAIL_FORM_PUBLIC);
+  const sheet = showSheetForm ? (await searchParams).sheet : undefined;
+
   return (
     <SiteChrome>
       <main id="main">
@@ -51,7 +58,7 @@ export default function AboutPage() {
             <Link href="/kits/lemonade" className="font-extrabold underline">
               This Saturday →
             </Link>
-            {emailFormPublic(process.env.EMAIL_FORM_PUBLIC) ? <SaturdaySheetForm /> : null}
+            {showSheetForm ? <SaturdaySheetForm sheet={sheet} /> : null}
           </div>
         </section>
 

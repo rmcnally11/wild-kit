@@ -1,88 +1,67 @@
-"use client";
+import {
+  SHEET_BUTTON,
+  SHEET_FAIL,
+  SHEET_LINE,
+  SHEET_NEED,
+  SHEET_OK,
+  SHEET_SLOW,
+  SHEET_TRAP,
+} from "@/lib/saturday-sheet";
+import { submitSaturdaySheet } from "@/lib/saturday-sheet-action";
 
-import { useId, useState, type FormEvent } from "react";
+function sheetMessage(sheet: string | undefined) {
+  if (sheet === "ok") return { kind: "ok" as const, text: SHEET_OK };
+  if (sheet === "need") return { kind: "error" as const, text: SHEET_NEED };
+  if (sheet === "slow") return { kind: "error" as const, text: SHEET_SLOW };
+  if (sheet === "fail") return { kind: "error" as const, text: SHEET_FAIL };
+  return null;
+}
 
-import { SHEET_BUTTON, SHEET_LINE, SHEET_NEED, SHEET_OK, sheetReply } from "@/lib/saturday-sheet";
-
-export function SaturdaySheetForm() {
-  const emailId = useId();
-  const errorId = useId();
-  const [email, setEmail] = useState("");
-  const [error, setError] = useState("");
-  const [ok, setOk] = useState(false);
-  const [sending, setSending] = useState(false);
-
-  async function submit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    setOk(false);
-    const reply = sheetReply(email);
-    if (reply.status === 400) {
-      setError(SHEET_NEED);
-      return;
-    }
-
-    setError("");
-    setSending(true);
-    try {
-      const res = await fetch("/api/next-sheet", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: email.trim() }),
-      });
-      const data = (await res.json()) as { ok?: boolean; error?: string };
-      if (res.status === 400) {
-        setError(SHEET_NEED);
-        return;
-      }
-      if (!res.ok || !data.ok) {
-        setError("Try again.");
-        return;
-      }
-      setOk(true);
-      setEmail("");
-    } catch {
-      setError("Try again.");
-    } finally {
-      setSending(false);
-    }
-  }
+export function SaturdaySheetForm({ sheet }: { sheet?: string }) {
+  const message = sheetMessage(sheet);
+  const error = message?.kind === "error" ? message.text : "";
+  const ok = message?.kind === "ok";
 
   return (
     <form
-      onSubmit={submit}
+      action={submitSaturdaySheet}
       noValidate
-      className="min-w-0 max-w-full rounded-[1.6rem] bg-card p-5 text-ink ring-1 ring-border"
+      className="relative min-w-0 max-w-full rounded-[1.6rem] bg-card p-5 text-ink ring-1 ring-border"
     >
       <h2 className="font-display text-3xl leading-none">{SHEET_LINE}</h2>
-      <label htmlFor={emailId} className="mt-4 block text-sm font-extrabold">
+      <label htmlFor="saturday-sheet-email" className="mt-4 block text-sm font-extrabold">
         Grown-up email
       </label>
+      <div className="absolute -left-[9999px] h-0 w-0 overflow-hidden" aria-hidden="true">
+        <label htmlFor="saturday-sheet-website">Leave this blank</label>
+        <input
+          id="saturday-sheet-website"
+          name={SHEET_TRAP}
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+        />
+      </div>
       <div className="mt-2 grid min-w-0 gap-3">
         <input
-          id={emailId}
+          id="saturday-sheet-email"
           name="email"
           type="email"
           inputMode="email"
           autoComplete="email"
-          value={email}
-          onChange={(event) => {
-            setEmail(event.target.value);
-            setError("");
-          }}
           aria-invalid={error ? true : undefined}
-          aria-describedby={error ? errorId : undefined}
+          aria-describedby={error ? "saturday-sheet-error" : undefined}
           className={`h-12 w-full min-w-0 rounded-2xl bg-cream px-4 font-semibold text-ink ring-1 ${error ? "ring-ink" : "ring-border"}`}
         />
         <button
           type="submit"
-          disabled={sending}
           className="tap inline-flex h-12 w-full items-center justify-center rounded-2xl bg-lemonade px-6 text-lg font-extrabold text-ink"
         >
-          {sending ? "One moment…" : SHEET_BUTTON}
+          {SHEET_BUTTON}
         </button>
       </div>
       {error ? (
-        <p id={errorId} role="alert" className="mt-3 font-extrabold text-ink">
+        <p id="saturday-sheet-error" role="alert" className="mt-3 font-extrabold text-ink">
           {error}
         </p>
       ) : null}
