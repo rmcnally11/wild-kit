@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Letter sheet: a cup sleeve and flavor markers for Lemonade Stand by Wild Kit.
 
-Sat Dec 26 kit. One page, 612 x 792 pt. Cream field. Left: one cut-out cup
+Saturday, Jan 2 kit. One page, 612 x 792 pt. Cream field. Left: one cut-out cup
 sleeve, drawn as the true arc (annular sector) that wraps a standard 12 oz
 paper cup when printed at 100%. Right: title, cut steps, and six write-in
 flavor marker flags. Colors are the DESIGN.md tokens. Pattern follows

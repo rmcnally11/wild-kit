@@ -324,7 +324,7 @@ export default async function KitPage({ params }: Props) {
               <div className="mt-8">
                 <h3 className="font-sans text-sm font-extrabold uppercase">Cup sleeve and flavor markers</h3>
                 <p className="mt-1 font-semibold">
-                  Saturday Dec 26. One letter sheet. Cut the sleeve and the flags. Write a flavor on each flag.
+                  Saturday, Jan 2. One letter sheet. Cut the sleeve and the flags. Write a flavor on each flag.
                 </p>
                 <div className="mt-3 sm:max-w-sm">
                   <Image

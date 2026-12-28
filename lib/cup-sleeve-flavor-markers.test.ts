@@ -161,7 +161,7 @@ test("the cup sleeve button follows the hot cocoa menu, and the poster line stay
   assert.equal(block.includes('className="mt-8"'), true);
   assert.equal(block.includes(">Cup sleeve and flavor markers<"), true);
   assert.equal(
-    block.includes("Saturday Dec 26. One letter sheet. Cut the sleeve and the flags. Write a flavor on each flag."),
+    block.includes("Saturday, Jan 2. One letter sheet. Cut the sleeve and the flags. Write a flavor on each flag."),
     true,
   );
   assert.equal(block.includes('src="/print/cup-sleeve-flavor-markers-letter.png"'), true);
