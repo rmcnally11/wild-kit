@@ -269,10 +269,14 @@ Keep `<main id="main">` on both pages. That id is the skip-link target from #54.
 
 `/about` is a static page. `emailFormPublic(process.env.EMAIL_FORM_PUBLIC)` is baked at build. Unset, `""`, `"false"`, and `"TRUE"` stay off. Only the string `"true"` renders the form. A build with the variable unset writes `/about` HTML with no form. `next dev` with `EMAIL_FORM_PUBLIC=true` renders it on the next request. `next start` of the unset build still has no form. Set the variable before the build that should show it.
 
-`/api/waitlist` already takes a grown-up email. It sends through Resend, and the copy is the App Store list. Without `RESEND_API_KEY` it returns `{ ok: false }` and the address is not accepted. The Saturday sheet does not call that route. `/api/next-sheet` uses `isEmail` and `Response.json`. A bad address is 400 `{ error: "Need a grown-up email." }`. A good one is 200 `{ ok: true }`. The body does not echo the address. Nothing is written and nothing is sent. Node's test runner cannot import `next/server` (it asks for `next/server.js`). `Response.json` is the handler.
+`/api/waitlist` already takes a grown-up email. It sends through Resend, and the copy is the App Store list. Without `RESEND_API_KEY` it returns `{ ok: false }` and the address is not accepted. The Saturday sheet does not call that route. The first `/api/next-sheet` stub only validated. Node's test runner cannot import `next/server` (it asks for `next/server.js`). `Response.json` is the handler.
 
 `@/` does not resolve under `node --test`. `lib/saturday-sheet.test.ts` registers a resolve hook, then dynamically imports `lib/saturday-sheet.ts`. The hook has to run before that import.
 
 The form sits on cream, type is ink, the button is lemonade with ink type. It does not set `outline-none`. Focus is the global `:focus-visible` rule: 2px ink, 3px offset. The error ring is ink `#1c1a19`.
 
 `JOB_TWO_PUBLIC` and `STAND_PACK_PUBLIC` stay false. `/pack` is 404 only when `VERCEL_ENV` is `production`. Do not change `standPackServed` to make the preview 404.
+
+## 2026-12-28 — A gated client form still shipped on About
+
+A dynamic import of the Saturday sheet client form still left that chunk on flag-off `/about`; a server form keeps the markup and the script off the page.
