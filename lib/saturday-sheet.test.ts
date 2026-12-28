@@ -279,3 +279,11 @@ test("placeholder switched-on copy is gone", () => {
     assert.equal(source(file).includes("isn't switched"), false, file);
   }
 });
+
+test("the env example names the Saturday sheet audience and leaves the form flag unset", () => {
+  const example = source(".env.example");
+  assert.match(example, /^RESEND_SATURDAY_SHEET_AUDIENCE_ID=$/m);
+  assert.equal(example.includes("EMAIL_FORM_PUBLIC=true"), false);
+  assert.equal(/EMAIL_FORM_PUBLIC\s*=\s*true/.test(example), false);
+  assert.match(source("README.md"), /RESEND_SATURDAY_SHEET_AUDIENCE_ID/);
+});
