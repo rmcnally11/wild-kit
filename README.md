@@ -82,7 +82,7 @@ Letter 8½ × 11 at home is the first-Saturday path. Grown-up runs the printer. 
 
 After you opened: one driveway photo. Grown-up. The stand, the table, the sign. No kid face. That photo is App Store fuel and the lock on Job 2.
 
-Copy `.env.example` to `.env.local` for Resend. Do not send Wild Kit mail from another company’s domain.
+Copy `.env.example` to `.env.local` for Resend. Do not send Wild Kit mail from another company’s domain. The Saturday sheet list uses `RESEND_API_KEY` and `RESEND_SATURDAY_SHEET_AUDIENCE_ID`. Leave `EMAIL_FORM_PUBLIC` unset until that form is turned on.
 
 ## Saturday Stand Pack
 
