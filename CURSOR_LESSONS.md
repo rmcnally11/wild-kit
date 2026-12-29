@@ -264,3 +264,13 @@ A skip link at `top-4` sits on the 3.5rem header and covers the Wild Kit wordmar
 Keep `<main id="main">` on both pages. That id is the skip-link target from #54. The Saturday sheet form stays off this change. `/about` has no form.
 
 `JOB_TWO_PUBLIC` and `STAND_PACK_PUBLIC` stay false.
+
+## 2026-12-27 — Pay pages need the skip-link target, and audit fix still drops libc
+
+The skip link in `components/site-chrome.tsx` goes to `#main`. `/pay` and `/pay/thanks` used `SiteChrome` and a `<main>` with no id, so the skip link landed nowhere. `/saturday` had the same gap. That path 307s to `/kits/lemonade`, and the id still belongs on the page file. Public pages already in the skip-link test kept `id="main"`.
+
+`npm audit` reported one moderate advisory, GHSA-67xj-gfww-g738, on `postcss-selector-parser` 7.1.7 through `shadcn`. The patched line starts at 7.1.8. `npm audit fix` without `--force` installed 7.2.1 and dropped `cssesc`, which 7.2.1 no longer depends on. Next stayed 16.5.3. `package.json` did not change.
+
+The same `npm audit fix` dropped every `libc` field in `package-lock.json` (43 of them). Put those fields back from the pre-fix lockfile before committing.
+
+`JOB_TWO_PUBLIC` and `STAND_PACK_PUBLIC` stay false.

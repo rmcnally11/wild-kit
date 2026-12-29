@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 export default function SaturdayPage() {
   return (
     <SiteChrome>
-      <main className="bg-cream">
+      <main id="main" className="bg-cream">
         <section className="bg-coral text-ink">
           <div className="mx-auto w-full max-w-3xl px-4 py-10 md:py-14">
             <p className="text-sm font-extrabold tracking-wide uppercase">{"What's next"}</p>
