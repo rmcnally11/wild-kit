@@ -280,3 +280,13 @@ The form sits on cream, type is ink, the button is lemonade with ink type. It do
 ## 2026-12-28 — A gated client form still shipped on About
 
 A dynamic import of the Saturday sheet client form still left that chunk on flag-off `/about`; a server form keeps the markup and the script off the page.
+
+## 2026-12-30 — A false child still changes flag-off lemonade HTML
+
+`/kits/lemonade` is static. `emailFormPublic(process.env.EMAIL_FORM_PUBLIC)` is baked at build, same as `/about`. Unset stays off. Only `"true"` adds the email step.
+
+A sibling `{showSheetForEmail ? <SheetForEmail /> : null}` still wrote `null` into the Flight payload. `: undefined` wrote `$undefined`. Either one made flag-off `/kits/lemonade` differ from main. Returning the original screen when the flag is off kept the print buttons, the script list, and the normalized HTML the same as main. The Next build id still changes from one build to the next.
+
+The print buttons stay the original anchors and print calls. When the flag is on, `/sheet-for-email.js` listens for those taps, posts a grown-up email to `/api/next-sheet`, and opens the sheet. A 503 from a missing audience still opened the PDF. `localStorage` keeps `wk-sheet-email=1` and no address.
+
+`JOB_TWO_PUBLIC` and `STAND_PACK_PUBLIC` stay false. `/api/waitlist` is unchanged. Do not change a PDF for this gate.
