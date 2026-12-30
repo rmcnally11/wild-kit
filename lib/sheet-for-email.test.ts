@@ -171,8 +171,9 @@ test("a remembered browser stores only a boolean and skips the prompt", async ()
   assert.equal(sheetSaveRemembersBrowser(503), false);
 
   const bind = source("lib/sheet-for-email-bind.ts");
-  assert.match(bind, /localStorage, SHEET_EMAIL_KEY/);
-  assert.match(bind, /sessionStorage, SHEET_EMAIL_SKIP_KEY/);
+  assert.match(bind, /readStore\("localStorage", SHEET_EMAIL_KEY\)/);
+  assert.match(bind, /readStore\("sessionStorage", SHEET_EMAIL_SKIP_KEY\)/);
+  assert.match(bind, /window\[kind\]/);
   assert.equal(bind.includes("localStorage.setItem(SHEET_EMAIL_KEY, email"), false);
   assert.equal(bind.includes("parent@"), false);
   assert.match(bind, /if \(remembered\(\)\) return;/);
@@ -224,6 +225,10 @@ test("a valid email posts to the Saturday sheet save path and a bad one stays", 
   assert.match(prompt, /role="alert"/);
   assert.match(prompt, /SHEET_EMAIL_CANCEL/);
   assert.match(prompt, /SHEET_EMAIL_LIST/);
+  assert.match(prompt, /sheet-for-email-saving/);
+  assert.match(prompt, /aria-live="polite"/);
+  assert.match(source("lib/sheet-for-email-bind.ts"), /SHEET_EMAIL_SAVING/);
+  assert.match(source("lib/sheet-for-email.ts"), /Saving…/);
   assert.match(prompt, /min-h-11/);
   assert.match(prompt, /overflow-y-auto/);
   assert.match(prompt, /max-h-\[min\(90vh,40rem\)\]/);

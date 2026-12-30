@@ -149,7 +149,7 @@ function memoryStore() {
   };
 }
 
-function installDom(options?: { blockOpen?: boolean }) {
+function installDom(options?: { blockOpen?: boolean; throwStorage?: boolean }) {
   const documentListeners = new Map<string, { listener: Listener; capture: boolean }[]>();
   const document = {
     addEventListener(type: string, listener: Listener, capture = false) {
@@ -176,11 +176,19 @@ function installDom(options?: { blockOpen?: boolean }) {
 
   const opened: { href: string; target: string; features?: string; tab: { closed: boolean; opener: unknown } }[] = [];
   const assigned: string[] = [];
+  const local = memoryStore();
+  const session = memoryStore();
   Object.assign(globalThis, {
     document,
     window: {
-      localStorage: memoryStore(),
-      sessionStorage: memoryStore(),
+      get localStorage() {
+        if (options?.throwStorage) throw new Error("blocked");
+        return local;
+      },
+      get sessionStorage() {
+        if (options?.throwStorage) throw new Error("blocked");
+        return session;
+      },
       open(href: string, target: string, features?: string) {
         if (options?.blockOpen || features?.includes("noopener")) return null;
         const tab = { closed: false, opener: {} as unknown };
@@ -214,6 +222,8 @@ function lemonadeTree() {
   skip.setAttribute("id", "sheet-for-email-skip");
   const cancel = form.append(new FakeNode("button", "Not now"));
   cancel.setAttribute("id", "sheet-for-email-cancel");
+  const saving = form.append(new FakeNode("p"));
+  saving.setAttribute("id", "sheet-for-email-saving");
   const print = new FakeNode("a", "Print the arrow signs");
   print.setAttribute("href", "/print/arrow-signs-letter.pdf");
   return { root, dialog, print };
@@ -275,6 +285,32 @@ test("a successful PDF open stays on lemonade, and a blocked open falls back", a
   assert.equal(blockedDom.opened.length, 0);
   assert.deepEqual(blockedDom.assigned, ["/print/arrow-signs-letter.pdf"]);
   stopBlocked();
+});
+
+test("throwing storage still opens the sheet after skip or a save", async () => {
+  const { bindSheetForEmail } = await import("./sheet-for-email-bind.ts");
+
+  const skipDom = installDom({ throwStorage: true });
+  const skipTree = lemonadeTree();
+  const stopSkip = bindSheetForEmail(skipTree.root as unknown as ParentNode);
+  skipDom.document.click(skipTree.print);
+  assert.equal(skipTree.dialog.open, true);
+  skipTree.root.querySelector<FakeNode>("#sheet-for-email-skip")?.click();
+  assert.equal(skipDom.opened.length, 1);
+  assert.equal(skipDom.opened[0]?.href, "/print/arrow-signs-letter.pdf");
+  stopSkip();
+
+  const saveDom = installDom({ throwStorage: true });
+  const saveTree = lemonadeTree();
+  const stopSave = bindSheetForEmail(saveTree.root as unknown as ParentNode);
+  saveDom.document.click(saveTree.print);
+  const input = saveTree.root.querySelector<FakeNode>("#sheet-for-email-input");
+  if (input) input.value = "parent@example.com";
+  saveTree.root.querySelector<FakeNode>("#sheet-for-email-form")?.dispatch("submit");
+  await new Promise((resolve) => setTimeout(resolve, 0));
+  assert.equal(saveDom.opened.length, 1);
+  assert.equal(saveDom.opened[0]?.href, "/print/arrow-signs-letter.pdf");
+  stopSave();
 });
 
 test("flag-off lemonade has no email dialog to bind", async () => {
