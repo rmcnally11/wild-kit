@@ -5,10 +5,13 @@ export { emailFormPublic };
 /** Boolean only. The email itself is never stored in the browser. */
 export const SHEET_EMAIL_KEY = "wk-sheet-email";
 export const SHEET_EMAIL_REMEMBERED = "1";
+/** Session only. A skip is not a saved email. */
+export const SHEET_EMAIL_SKIP_KEY = "wk-sheet-email-skip";
 
 export const SHEET_EMAIL_TITLE = "Leave a grown-up email";
 export const SHEET_EMAIL_LINE = "You'll give it once. Then the sheet opens.";
 export const SHEET_EMAIL_LABEL = "Grown-up email";
+export const SHEET_EMAIL_LIST = "Your email goes on the Saturday sheet list.";
 export const SHEET_EMAIL_BUTTON = "Open the sheet";
 export const SHEET_EMAIL_SKIP = "Skip and open the sheet";
 export const SHEET_EMAIL_CANCEL = "Not now";
@@ -21,8 +24,16 @@ export function sheetForEmailPublic(flag: string | undefined) {
   return emailFormPublic(flag);
 }
 
-export function sheetEmailRemembered(value: string | null | undefined) {
-  return value === SHEET_EMAIL_REMEMBERED;
+export function sheetEmailRemembered(
+  value: string | null | undefined,
+  sessionSkip?: string | null,
+) {
+  return value === SHEET_EMAIL_REMEMBERED || sessionSkip === SHEET_EMAIL_REMEMBERED;
+}
+
+/** Only a saved address stays remembered after the tab closes. */
+export function sheetSaveRemembersBrowser(status: number) {
+  return status >= 200 && status < 300;
 }
 
 export function sheetEmailInvalid(email: string) {
