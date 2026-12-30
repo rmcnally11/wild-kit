@@ -85,6 +85,8 @@ test("the lemonade email step stays off unless EMAIL_FORM_PUBLIC is true", async
   assert.match(kit, /if \(!showSheetForEmail\) return screen;/);
   assert.match(kit, /<SheetForEmail \/>/);
   assert.equal(kit.includes("await import("), false);
+  assert.match(source("next.config.ts"), /sheet-for-email-off/);
+  assert.equal(source("components/sheet-for-email-off.tsx").includes('"use client"'), false);
   assert.equal(kit.includes("<dialog"), false);
   assert.equal(kit.includes("sheet-for-email.js"), false);
   assert.equal(existsSync("public/sheet-for-email.js"), false);
