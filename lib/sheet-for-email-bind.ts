@@ -69,8 +69,13 @@ function printControl(node: EventTarget | null) {
 }
 
 function openPdf(href: string) {
-  const opened = window.open(href, "_blank", "noopener");
-  if (!opened) window.location.assign(href);
+  // "noopener" makes window.open return null even when the tab opened.
+  const opened = window.open(href, "_blank");
+  if (opened) {
+    opened.opener = null;
+    return;
+  }
+  window.location.assign(href);
 }
 
 /**
