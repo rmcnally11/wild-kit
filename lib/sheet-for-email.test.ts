@@ -87,7 +87,7 @@ test("the lemonade email step stays off unless EMAIL_FORM_PUBLIC is true", async
   assert.equal(kit.includes("await import("), false);
   assert.equal(kit.includes("<dialog"), false);
   assert.equal(kit.includes("sheet-for-email.js"), false);
-  assert.equal(source("components/sheet-for-email.tsx").includes('"use client"'), false);
+  assert.equal(existsSync("public/sheet-for-email.js"), false);
 });
 
 test("with the flag off the lemonade print buttons stay the main markup", () => {
@@ -125,28 +125,63 @@ test("with the flag off the lemonade print buttons stay the main markup", () => 
   assert.equal(source("components/print-brief.tsx").includes("window.print()"), true);
 });
 
+test("the gate binds in an effect and cleans up for client navigation", () => {
+  const prompt = source("components/sheet-for-email.tsx");
+  assert.match(prompt, /"use client"/);
+  assert.match(prompt, /useEffect/);
+  assert.match(prompt, /bindSheetForEmail\(root\)/);
+  assert.match(prompt, /return bindSheetForEmail\(root\)/);
+  assert.equal(prompt.includes("<script"), false);
+  assert.equal(prompt.includes("sheet-for-email.js"), false);
+  assert.equal(prompt.includes("next/script"), false);
+
+  const bind = source("lib/sheet-for-email-bind.ts");
+  assert.match(bind, /document\.addEventListener\("click", onDocumentClick, true\)/);
+  assert.match(bind, /document\.removeEventListener\("click", onDocumentClick, true\)/);
+  assert.match(bind, /root\.contains\(dialog\)/);
+  assert.match(bind, /if \(requestId !== saveId\) return;/);
+  assert.match(bind, /if \(saving\) return;/);
+  assert.equal(bind.includes("about:blank"), false);
+  assert.equal(bind.includes("/api/waitlist"), false);
+});
+
 test("a remembered browser stores only a boolean and skips the prompt", async () => {
-  const { SHEET_EMAIL_KEY, SHEET_EMAIL_REMEMBERED, sheetEmailRemembered } = await import(
-    "./sheet-for-email.ts"
-  );
+  const {
+    SHEET_EMAIL_KEY,
+    SHEET_EMAIL_REMEMBERED,
+    SHEET_EMAIL_SKIP_KEY,
+    sheetEmailRemembered,
+    sheetSaveRemembersBrowser,
+  } = await import("./sheet-for-email.ts");
   assert.equal(SHEET_EMAIL_KEY, "wk-sheet-email");
   assert.equal(SHEET_EMAIL_REMEMBERED, "1");
+  assert.equal(SHEET_EMAIL_SKIP_KEY, "wk-sheet-email-skip");
   assert.equal(sheetEmailRemembered("1"), true);
   assert.equal(sheetEmailRemembered(null), false);
   assert.equal(sheetEmailRemembered(""), false);
   assert.equal(sheetEmailRemembered("parent@example.com"), false);
   assert.equal(sheetEmailRemembered("true"), false);
+  assert.equal(sheetEmailRemembered(null, "1"), true);
+  assert.equal(sheetEmailRemembered(null, "parent@example.com"), false);
+  assert.equal(sheetSaveRemembersBrowser(200), true);
+  assert.equal(sheetSaveRemembersBrowser(400), false);
+  assert.equal(sheetSaveRemembersBrowser(429), false);
+  assert.equal(sheetSaveRemembersBrowser(503), false);
 
-  const script = source("public/sheet-for-email.js");
-  assert.match(script, /localStorage\.getItem\(KEY\) === REMEMBERED/);
-  assert.match(script, /localStorage\.setItem\(KEY, REMEMBERED\)/);
-  assert.equal(script.includes("localStorage.setItem(KEY, email"), false);
-  assert.equal(script.includes("parent@"), false);
-  assert.match(script, /if \(remembered\(\)\) return;/);
+  const bind = source("lib/sheet-for-email-bind.ts");
+  assert.match(bind, /localStorage, SHEET_EMAIL_KEY/);
+  assert.match(bind, /sessionStorage, SHEET_EMAIL_SKIP_KEY/);
+  assert.equal(bind.includes("localStorage.setItem(SHEET_EMAIL_KEY, email"), false);
+  assert.equal(bind.includes("parent@"), false);
+  assert.match(bind, /if \(remembered\(\)\) return;/);
+  assert.match(bind, /finishAndOpen\(sheetSaveRemembersBrowser\(response\.status\) \? "save" : "none"\)/);
+  assert.match(bind, /finishAndOpen\("none"\)/);
+  assert.match(bind, /finishAndOpen\("skip"\)/);
 });
 
 test("a valid email posts to the Saturday sheet save path and a bad one stays", async () => {
   const {
+    SHEET_EMAIL_LIST,
     SHEET_EMAIL_SAVE,
     sheetEmailInvalid,
     sheetSaveOpensSheet,
@@ -156,6 +191,7 @@ test("a valid email posts to the Saturday sheet save path and a bad one stays", 
   const { SHEET_NEED } = await import("./saturday-sheet.ts");
 
   assert.equal(SHEET_EMAIL_SAVE, "/api/next-sheet");
+  assert.equal(SHEET_EMAIL_LIST, "Your email goes on the Saturday sheet list.");
   assert.equal(sheetEmailInvalid("not-an-email"), true);
   assert.equal(sheetEmailInvalid("parent@example.com"), false);
   assert.equal(sheetSaveOpensSheet(200), true);
@@ -171,20 +207,24 @@ test("a valid email posts to the Saturday sheet save path and a bad one stays", 
   assert.equal(lemonadePrintButtonLabel("Print the hot cocoa menu"), true);
   assert.equal(lemonadePrintButtonLabel("The app"), false);
 
-  const script = source("public/sheet-for-email.js");
-  assert.match(script, /fetch\(SAVE/);
-  assert.match(script, /\/api\/next-sheet/);
-  assert.equal(script.includes("/api/waitlist"), false);
-  assert.match(script, /response\.status === 400/);
-  assert.match(script, /showError\(NEED\)/);
-  assert.match(script, /finishAndOpen/);
-  assert.equal(script.includes(SHEET_NEED), true);
+  const bind = source("lib/sheet-for-email-bind.ts");
+  assert.match(bind, /fetch\(SHEET_EMAIL_SAVE/);
+  assert.match(bind, /lemonadePrintPdfHref/);
+  assert.match(bind, /lemonadePrintButtonLabel/);
+  assert.match(bind, /sheetEmailInvalid/);
+  assert.equal(bind.includes("/api/waitlist"), false);
+  assert.match(bind, /showError\(SHEET_NEED\)/);
+  assert.equal(SHEET_NEED, "Need a grown-up email.");
 
   const prompt = source("components/sheet-for-email.tsx");
   assert.match(prompt, /htmlFor="sheet-for-email-input"/);
   assert.match(prompt, /id="sheet-for-email-input"/);
   assert.match(prompt, /role="alert"/);
   assert.match(prompt, /SHEET_EMAIL_CANCEL/);
+  assert.match(prompt, /SHEET_EMAIL_LIST/);
+  assert.match(prompt, /min-h-11/);
+  assert.match(prompt, /overflow-y-auto/);
+  assert.match(prompt, /max-h-\[min\(90vh,40rem\)\]/);
   assert.equal(prompt.includes("/api/waitlist"), false);
   assert.equal(prompt.includes("outline-none"), false);
   assert.match(prompt, /text-ink/);
@@ -209,7 +249,7 @@ const CHANGED = [
   "app/kits/[id]/page.tsx",
   "components/sheet-for-email.tsx",
   "lib/sheet-for-email.ts",
-  "public/sheet-for-email.js",
+  "lib/sheet-for-email-bind.ts",
 ];
 
 test("sheet-for-email files skip the banned words", () => {
