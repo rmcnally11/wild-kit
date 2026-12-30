@@ -13,6 +13,7 @@ export const SHEET_EMAIL_LINE = "You'll give it once. Then the sheet opens.";
 export const SHEET_EMAIL_LABEL = "Grown-up email";
 export const SHEET_EMAIL_LIST = "Your email goes on the Saturday sheet list.";
 export const SHEET_EMAIL_BUTTON = "Open the sheet";
+export const SHEET_EMAIL_SAVING = "Saving…";
 export const SHEET_EMAIL_SKIP = "Skip and open the sheet";
 export const SHEET_EMAIL_CANCEL = "Not now";
 export const SHEET_EMAIL_SAVE = "/api/next-sheet";

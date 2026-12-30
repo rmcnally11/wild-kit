@@ -2,7 +2,9 @@ import { SHEET_NEED } from "@/lib/saturday-sheet";
 import {
   SHEET_EMAIL_KEY,
   SHEET_EMAIL_REMEMBERED,
+  SHEET_EMAIL_BUTTON,
   SHEET_EMAIL_SAVE,
+  SHEET_EMAIL_SAVING,
   SHEET_EMAIL_SKIP_KEY,
   lemonadePrintButtonLabel,
   lemonadePrintPdfHref,
@@ -20,6 +22,7 @@ type SheetNodes = {
   skip: HTMLButtonElement;
   cancel: HTMLButtonElement;
   submit: HTMLButtonElement;
+  savingStatus: HTMLElement;
 };
 
 function nodesFrom(root: ParentNode): SheetNodes | null {
@@ -30,23 +33,32 @@ function nodesFrom(root: ParentNode): SheetNodes | null {
   const skip = root.querySelector<HTMLButtonElement>("#sheet-for-email-skip");
   const cancel = root.querySelector<HTMLButtonElement>("#sheet-for-email-cancel");
   const submit = root.querySelector<HTMLButtonElement>('button[type="submit"]');
-  if (!dialog || !form || !input || !error || !skip || !cancel || !submit) return null;
-  return { dialog, form, input, error, skip, cancel, submit };
+  const savingStatus = root.querySelector<HTMLElement>("#sheet-for-email-saving");
+  if (!dialog || !form || !input || !error || !skip || !cancel || !submit || !savingStatus) return null;
+  return { dialog, form, input, error, skip, cancel, submit, savingStatus };
 }
 
-function readStore(store: Storage, key: string) {
+function browserStore(kind: "localStorage" | "sessionStorage") {
   try {
-    return store.getItem(key);
+    return window[kind];
   } catch {
     return null;
   }
 }
 
-function writeStore(store: Storage, key: string, value: string) {
+function readStore(kind: "localStorage" | "sessionStorage", key: string) {
   try {
-    store.setItem(key, value);
+    return browserStore(kind)?.getItem(key) ?? null;
   } catch {
-    // Private mode can refuse storage. The sheet still opens.
+    return null;
+  }
+}
+
+function writeStore(kind: "localStorage" | "sessionStorage", key: string, value: string) {
+  try {
+    browserStore(kind)?.setItem(key, value);
+  } catch {
+    // Blocked storage must not stop the sheet.
   }
 }
 
@@ -86,7 +98,7 @@ export function bindSheetForEmail(root: ParentNode) {
   const nodes = nodesFrom(root);
   if (!nodes) return () => {};
 
-  const { dialog, form, input, error, skip, cancel, submit } = nodes;
+  const { dialog, form, input, error, skip, cancel, submit, savingStatus } = nodes;
   let bypass = false;
   let pending: HTMLElement | null = null;
   let lastFocus: HTMLElement | null = null;
@@ -95,8 +107,8 @@ export function bindSheetForEmail(root: ParentNode) {
 
   function remembered() {
     return sheetEmailRemembered(
-      readStore(window.localStorage, SHEET_EMAIL_KEY),
-      readStore(window.sessionStorage, SHEET_EMAIL_SKIP_KEY),
+      readStore("localStorage", SHEET_EMAIL_KEY),
+      readStore("sessionStorage", SHEET_EMAIL_SKIP_KEY),
     );
   }
 
@@ -122,7 +134,9 @@ export function bindSheetForEmail(root: ParentNode) {
   function setSaving(next: boolean) {
     saving = next;
     submit.disabled = next;
+    submit.textContent = next ? SHEET_EMAIL_SAVING : SHEET_EMAIL_BUTTON;
     form.setAttribute("aria-busy", next ? "true" : "false");
+    savingStatus.textContent = next ? SHEET_EMAIL_SAVING : "";
   }
 
   function closePrompt() {
@@ -148,8 +162,12 @@ export function bindSheetForEmail(root: ParentNode) {
   function finishAndOpen(remember: "save" | "skip" | "none") {
     const target = pending;
     pending = null;
-    if (remember === "save") writeStore(window.localStorage, SHEET_EMAIL_KEY, SHEET_EMAIL_REMEMBERED);
-    if (remember === "skip") writeStore(window.sessionStorage, SHEET_EMAIL_SKIP_KEY, SHEET_EMAIL_REMEMBERED);
+    try {
+      if (remember === "save") writeStore("localStorage", SHEET_EMAIL_KEY, SHEET_EMAIL_REMEMBERED);
+      if (remember === "skip") writeStore("sessionStorage", SHEET_EMAIL_SKIP_KEY, SHEET_EMAIL_REMEMBERED);
+    } catch {
+      // The sheet still opens when storage fails.
+    }
     closePrompt();
     openSheet(target);
   }
