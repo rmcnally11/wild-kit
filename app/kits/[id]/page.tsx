@@ -16,6 +16,7 @@ import { PrintPricesMenuCard } from "@/components/print-prices-menu-card";
 import { PrintSoldOutSign } from "@/components/print-sold-out-sign";
 import { PrintStandMap } from "@/components/print-stand-map";
 import { PrintTipJarLabel } from "@/components/print-tip-jar-label";
+import { SheetForEmail } from "@/components/sheet-for-email";
 import { SiteChrome } from "@/components/site-chrome";
 import { TellMe } from "@/components/tell-me";
 import { HOME_PRINT, JOB_TWO_PUBLIC, STAND_CASH } from "@/lib/brand";
@@ -24,6 +25,7 @@ import { kitIdForPublicSlug, publicKitSlugs } from "@/lib/kit-routes";
 import { kitById } from "@/lib/kits";
 import { lemonadeJsonLd, LEMONADE_SEARCH_DESCRIPTION, LEMONADE_SEARCH_TITLE } from "@/lib/lemonade-share";
 import { publicPageMetadata } from "@/lib/page-share";
+import { emailFormPublic } from "@/lib/saturday-sheet";
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -65,8 +67,9 @@ export default async function KitPage({ params }: Props) {
   if (!kit) notFound();
 
   const hue = hueOf(kit.id);
+  const showSheetForEmail = kit.id === "lemonade" && emailFormPublic(process.env.EMAIL_FORM_PUBLIC);
 
-  return (
+  const screen = (
     <SiteChrome>
       <main id="main" className="bg-cream">
         {kit.id === "lemonade" ? (
@@ -340,5 +343,14 @@ export default async function KitPage({ params }: Props) {
         </div>
       </main>
     </SiteChrome>
+  );
+
+  if (!showSheetForEmail) return screen;
+
+  return (
+    <>
+      {screen}
+      <SheetForEmail />
+    </>
   );
 }

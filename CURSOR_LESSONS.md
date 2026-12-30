@@ -264,3 +264,41 @@ A skip link at `top-4` sits on the 3.5rem header and covers the Wild Kit wordmar
 Keep `<main id="main">` on both pages. That id is the skip-link target from #54. The Saturday sheet form stays off this change. `/about` has no form.
 
 `JOB_TWO_PUBLIC` and `STAND_PACK_PUBLIC` stay false.
+
+## 2026-12-21 — The Saturday sheet form is build-time, and the stub does not send
+
+`/about` is a static page. `emailFormPublic(process.env.EMAIL_FORM_PUBLIC)` is baked at build. Unset, `""`, `"false"`, and `"TRUE"` stay off. Only the string `"true"` renders the form. A build with the variable unset writes `/about` HTML with no form. `next dev` with `EMAIL_FORM_PUBLIC=true` renders it on the next request. `next start` of the unset build still has no form. Set the variable before the build that should show it.
+
+`/api/waitlist` already takes a grown-up email. It sends through Resend, and the copy is the App Store list. Without `RESEND_API_KEY` it returns `{ ok: false }` and the address is not accepted. The Saturday sheet does not call that route. The first `/api/next-sheet` stub only validated. Node's test runner cannot import `next/server` (it asks for `next/server.js`). `Response.json` is the handler.
+
+`@/` does not resolve under `node --test`. `lib/saturday-sheet.test.ts` registers a resolve hook, then dynamically imports `lib/saturday-sheet.ts`. The hook has to run before that import.
+
+The form sits on cream, type is ink, the button is lemonade with ink type. It does not set `outline-none`. Focus is the global `:focus-visible` rule: 2px ink, 3px offset. The error ring is ink `#1c1a19`.
+
+`JOB_TWO_PUBLIC` and `STAND_PACK_PUBLIC` stay false. `/pack` is 404 only when `VERCEL_ENV` is `production`. Do not change `standPackServed` to make the preview 404.
+
+## 2026-12-28 — A gated client form still shipped on About
+
+A dynamic import of the Saturday sheet client form still left that chunk on flag-off `/about`; a server form keeps the markup and the script off the page.
+
+## 2026-12-30 — A false child still changes flag-off lemonade HTML
+
+`/kits/lemonade` is static. `emailFormPublic(process.env.EMAIL_FORM_PUBLIC)` is baked at build, same as `/about`. Unset stays off. Only `"true"` adds the email step.
+
+A sibling `{showSheetForEmail ? <SheetForEmail /> : null}` still wrote `null` into the Flight payload. `: undefined` wrote `$undefined`. Either one made flag-off `/kits/lemonade` differ from main. Returning the original screen when the flag is off kept the print buttons, the script list, and the normalized HTML the same as main. The Next build id still changes from one build to the next.
+
+The print buttons stay the original anchors and print calls. When the flag is on, `/sheet-for-email.js` listens for those taps, posts a grown-up email to `/api/next-sheet`, and opens the sheet. A 503 from a missing audience still opened the PDF. `localStorage` keeps `wk-sheet-email=1` and no address.
+
+`JOB_TWO_PUBLIC` and `STAND_PACK_PUBLIC` stay false. `/api/waitlist` is unchanged. Do not change a PDF for this gate.
+
+## 2026-12-30 — A plain script tag does not run after client navigation
+
+A `<script src="/sheet-for-email.js" defer>` ran on a direct load of `/kits/lemonade`. After a Next.js `Link` from `/`, `/about`, or `/parents`, React inserted an inert script and the print buttons opened with no prompt. Leaving the page also left the document click listener behind.
+
+The gate is a client component now. `useEffect` calls `bindSheetForEmail`, and the cleanup removes the listener. A static import of that client component still put the sign-up chunk on flag-off `/kits/lemonade`, and a dynamic import did the same. With `EMAIL_FORM_PUBLIC` unset, `next.config.ts` aliases `@/components/sheet-for-email` to a server stub, so the flag-off script list matches main.
+
+Only a 2xx save writes `localStorage`. A skip writes `sessionStorage` for that tab. Not now and a 5xx leave both empty. Middle-click still opens a PDF without the prompt.
+
+`window.open(href, "_blank", "noopener")` returns null even when the tab opened. The lemonade gate then treated that as a blocked popup and also ran `location.assign`, so the PDF opened and the kit page left. Open with `"_blank"`, set `opener` to null when a window comes back, and assign only when `window.open` truly returns null.
+
+`JOB_TWO_PUBLIC` and `STAND_PACK_PUBLIC` stay false.

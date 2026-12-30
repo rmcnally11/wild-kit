@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { SaturdaySheetForm } from "@/components/saturday-sheet-form";
 import { SiteChrome } from "@/components/site-chrome";
-import { Rascal } from "@/lib/rascal";
 import {
   FACE_LINE,
   FIRST_APP,
@@ -16,6 +16,8 @@ import {
   PROMO,
 } from "@/lib/brand";
 import { publicPageMetadata } from "@/lib/page-share";
+import { Rascal } from "@/lib/rascal";
+import { emailFormPublic } from "@/lib/saturday-sheet";
 
 export const metadata: Metadata = publicPageMetadata({
   path: "/about",
@@ -23,7 +25,14 @@ export const metadata: Metadata = publicPageMetadata({
   description: MASTER,
 });
 
-export default function AboutPage() {
+export default async function AboutPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ sheet?: string }>;
+}) {
+  const showSheetForm = emailFormPublic(process.env.EMAIL_FORM_PUBLIC);
+  const sheet = showSheetForm ? (await searchParams).sheet : undefined;
+
   return (
     <SiteChrome>
       <main id="main">
@@ -49,6 +58,7 @@ export default function AboutPage() {
             <Link href="/kits/lemonade" className="font-extrabold underline">
               This Saturday →
             </Link>
+            {showSheetForm ? <SaturdaySheetForm sheet={sheet} /> : null}
           </div>
         </section>
 
