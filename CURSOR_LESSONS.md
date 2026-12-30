@@ -290,3 +290,13 @@ A sibling `{showSheetForEmail ? <SheetForEmail /> : null}` still wrote `null` in
 The print buttons stay the original anchors and print calls. When the flag is on, `/sheet-for-email.js` listens for those taps, posts a grown-up email to `/api/next-sheet`, and opens the sheet. A 503 from a missing audience still opened the PDF. `localStorage` keeps `wk-sheet-email=1` and no address.
 
 `JOB_TWO_PUBLIC` and `STAND_PACK_PUBLIC` stay false. `/api/waitlist` is unchanged. Do not change a PDF for this gate.
+
+## 2026-12-30 — A plain script tag does not run after client navigation
+
+A `<script src="/sheet-for-email.js" defer>` ran on a direct load of `/kits/lemonade`. After a Next.js `Link` from `/`, `/about`, or `/parents`, React inserted an inert script and the print buttons opened with no prompt. Leaving the page also left the document click listener behind.
+
+The gate is a client component now. `useEffect` calls `bindSheetForEmail`, and the cleanup removes the listener. A static import of that client component still put the sign-up chunk on flag-off `/kits/lemonade`, and a dynamic import did the same. With `EMAIL_FORM_PUBLIC` unset, `next.config.ts` aliases `@/components/sheet-for-email` to a server stub, so the flag-off script list matches main.
+
+Only a 2xx save writes `localStorage`. A skip writes `sessionStorage` for that tab. Not now and a 5xx leave both empty. Middle-click still opens a PDF without the prompt.
+
+`JOB_TWO_PUBLIC` and `STAND_PACK_PUBLIC` stay false.
