@@ -63,6 +63,7 @@ export function SheetForEmail() {
           >
             {SHEET_EMAIL_BUTTON}
           </button>
+          <p id="sheet-for-email-saving" role="status" aria-live="polite" className="sr-only" />
           <button
             type="button"
             id="sheet-for-email-skip"
