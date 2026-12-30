@@ -299,4 +299,6 @@ The gate is a client component now. `useEffect` calls `bindSheetForEmail`, and t
 
 Only a 2xx save writes `localStorage`. A skip writes `sessionStorage` for that tab. Not now and a 5xx leave both empty. Middle-click still opens a PDF without the prompt.
 
+`window.open(href, "_blank", "noopener")` returns null even when the tab opened. The lemonade gate then treated that as a blocked popup and also ran `location.assign`, so the PDF opened and the kit page left. Open with `"_blank"`, set `opener` to null when a window comes back, and assign only when `window.open` truly returns null.
+
 `JOB_TWO_PUBLIC` and `STAND_PACK_PUBLIC` stay false.
