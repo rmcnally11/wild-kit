@@ -247,6 +247,7 @@ test("direct load, navigation in, and leaving lemonade bind and clean up the gat
   assert.equal(document.listenerCount(), 0);
 });
 
+// A successful window.open must not also assign the current page.
 test("a successful PDF open stays on lemonade, and a blocked open falls back", async () => {
   const { bindSheetForEmail } = await import("./sheet-for-email-bind.ts");
 
