@@ -149,7 +149,7 @@ function memoryStore() {
   };
 }
 
-function installDom() {
+function installDom(options?: { blockOpen?: boolean }) {
   const documentListeners = new Map<string, { listener: Listener; capture: boolean }[]>();
   const document = {
     addEventListener(type: string, listener: Listener, capture = false) {
@@ -174,21 +174,28 @@ function installDom() {
     },
   };
 
-  const opened: string[] = [];
+  const opened: { href: string; target: string; features?: string; tab: { closed: boolean; opener: unknown } }[] = [];
+  const assigned: string[] = [];
   Object.assign(globalThis, {
     document,
     window: {
       localStorage: memoryStore(),
       sessionStorage: memoryStore(),
-      open(href: string) {
-        opened.push(href);
-        return { closed: false };
+      open(href: string, target: string, features?: string) {
+        if (options?.blockOpen || features?.includes("noopener")) return null;
+        const tab = { closed: false, opener: {} as unknown };
+        opened.push({ href, target, features, tab });
+        return tab;
       },
-      location: { assign() {} },
+      location: {
+        assign(href: string) {
+          assigned.push(href);
+        },
+      },
     },
     fetch: async () => ({ status: 200 }),
   });
-  return { document, opened };
+  return { document, opened, assigned };
 }
 
 function lemonadeTree() {
@@ -238,6 +245,35 @@ test("direct load, navigation in, and leaving lemonade bind and clean up the gat
   assert.equal(second.dialog.open, true);
   stopSecond();
   assert.equal(document.listenerCount(), 0);
+});
+
+test("a successful PDF open stays on lemonade, and a blocked open falls back", async () => {
+  const { bindSheetForEmail } = await import("./sheet-for-email-bind.ts");
+
+  const openDom = installDom();
+  const openTree = lemonadeTree();
+  const stopOpen = bindSheetForEmail(openTree.root as unknown as ParentNode);
+  openDom.document.click(openTree.print);
+  openTree.dialog.open = true;
+  const skip = openTree.root.querySelector<FakeNode>("#sheet-for-email-skip");
+  skip?.click();
+  assert.equal(openDom.opened.length, 1);
+  assert.equal(openDom.opened[0]?.href, "/print/arrow-signs-letter.pdf");
+  assert.equal(openDom.opened[0]?.target, "_blank");
+  assert.equal(openDom.opened[0]?.features, undefined);
+  assert.equal(openDom.opened[0]?.tab.opener, null);
+  assert.deepEqual(openDom.assigned, []);
+  stopOpen();
+
+  const blockedDom = installDom({ blockOpen: true });
+  const blockedTree = lemonadeTree();
+  const stopBlocked = bindSheetForEmail(blockedTree.root as unknown as ParentNode);
+  blockedDom.document.click(blockedTree.print);
+  blockedTree.dialog.open = true;
+  blockedTree.root.querySelector<FakeNode>("#sheet-for-email-skip")?.click();
+  assert.equal(blockedDom.opened.length, 0);
+  assert.deepEqual(blockedDom.assigned, ["/print/arrow-signs-letter.pdf"]);
+  stopBlocked();
 });
 
 test("flag-off lemonade has no email dialog to bind", async () => {
