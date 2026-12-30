@@ -82,7 +82,8 @@ test("the lemonade email step stays off unless EMAIL_FORM_PUBLIC is true", async
 
   const kit = source("app/kits/[id]/page.tsx");
   assert.match(kit, /emailFormPublic\(process\.env\.EMAIL_FORM_PUBLIC\)/);
-  assert.match(kit, /\{showSheetForEmail \? <SheetForEmail \/> : null\}/);
+  assert.match(kit, /if \(!showSheetForEmail\) return screen;/);
+  assert.match(kit, /<SheetForEmail \/>/);
   assert.equal(kit.includes("await import("), false);
   assert.equal(kit.includes("<dialog"), false);
   assert.equal(kit.includes("sheet-for-email.js"), false);

@@ -69,7 +69,7 @@ export default async function KitPage({ params }: Props) {
   const hue = hueOf(kit.id);
   const showSheetForEmail = kit.id === "lemonade" && emailFormPublic(process.env.EMAIL_FORM_PUBLIC);
 
-  return (
+  const screen = (
     <SiteChrome>
       <main id="main" className="bg-cream">
         {kit.id === "lemonade" ? (
@@ -341,8 +341,16 @@ export default async function KitPage({ params }: Props) {
           </div>
           {kit.id === "lemonade" ? <TellMe ink /> : null}
         </div>
-        {showSheetForEmail ? <SheetForEmail /> : null}
       </main>
     </SiteChrome>
+  );
+
+  if (!showSheetForEmail) return screen;
+
+  return (
+    <>
+      {screen}
+      <SheetForEmail />
+    </>
   );
 }
